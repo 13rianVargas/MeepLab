@@ -1,117 +1,112 @@
-// MeepLab.gg landing: language (English / Spanish), the night sky over Targon, and the download button.
+// MeepLab.gg landing: language (English / Spanish), screenshots in that language, the theme picker, the night sky over
+// Targon, and the download button.
 
 const I18N = {
   en: {
-    "nav.lab": "The Lab", "nav.clash": "Clash", "nav.see": "Screens", "nav.faq": "FAQ", "nav.download": "Download",
+    "nav.features": "Features", "nav.themes": "Themes", "nav.faq": "FAQ", "nav.download": "Download",
+    "hero.eyebrow": "✦ League of Legends · macOS & Windows",
+    "hero.title": 'Read the draft like the <span class="glow">stars</span> do.',
+    "hero.lead": "Your draft's real odds, the picks that fit, and what decided every game.",
+    "float.play": "PLAY", "float.swap": "⇄ Lanes guessed: Draven bot",
     "trust.free": "Free", "trust.local": "Runs on your computer", "trust.memory": "Never reads game memory", "trust.signed": "Signed auto-updates",
     "trust.count": "{n} downloads",
-    "term.title": "No warning from macOS: install it from Terminal", "term.copy": "Copy", "term.copied": "Copied",
+    "term.title": "No warnings: install from Terminal", "term.copy": "Copy", "term.copied": "Copied",
     "term.help": "Open Terminal, paste and press Return. It puts MeepLab.gg in Applications and opens it.",
-    "see.title": "See it in action", "see.lead": "Real screens from the app, on a real account.",
-    "see.t0": "Champ select", "see.t1": "Game review", "see.t2": "Insights", "see.t3": "Clash",
-    "see.c0": "Champ select: the draft's odds, your best picks with their scores, bans, the lane matchups and a plan for the game.",
-    "see.c1": "After each game: what decided it, gold per lane at 14 minutes, objectives and the key moments.",
-    "see.c2": "Your LP over the season and what your games say: where you lose, thrown leads and comebacks.",
-    "see.c3": "Every Clash day saved: the bracket, each round and how far you went.",
+    "s1.t": "Open League", "s1.d": "MeepLab.gg connects by itself",
+    "s2.t": "Draft with the odds", "s2.d": "Picks, bans and a plan",
+    "s3.t": "Learn from each game", "s3.d": "What decided it, and your LP",
+    "ft1.k": "Champ select", "ft1.t": "The best picks for this exact draft", "ft1.d": "Scored overall and in lane, your own pool first.",
+    "ft1.c1": "1 click shows it, 2 locks it in", "ft1.c2": "Lane swaps spotted", "ft1.c3": "Bans that hurt them", "ft1.c4": "A game plan",
+    "ft2.k": "After the game", "ft2.t": "What decided it", "ft2.d": "Lanes at 14', objectives, the gold swing and the key moments.",
+    "ft2.c1": "AFKs found", "ft2.c2": "Dodges saved", "ft2.c3": "Your LP, adjustable",
+    "ft3.k": "Trends", "ft3.t": "Your games, told as a story", "ft3.d": "Your best pick, your best hour, and when to take a break.",
+    "ft3.c1": "Tilt after losses", "ft3.c2": "Comebacks", "ft3.c3": "LP over the season",
+    "ft4.k": "Clash", "ft4.t": "Scouted before, saved after", "ft4.d": "Their comfort picks to ban, and every Clash day with its bracket.",
+    "ft4.c1": "Ranks of both teams", "ft4.c2": "Ban priority", "ft4.c3": "Your path and place",
+    "ft5.k": "ARAM Clash", "ft5.t": "Random champions, a solid team", "ft5.d": "Checks your team's shape and points at the bench champion that fills the gap.",
+    "ft6.k": "First time", "ft6.t": "A guided tour", "ft6.d": "Each part of the app lights up and says what it does.",
+    "ft6.c1": "English and Spanish", "ft6.c2": "Text size up to 175%",
+    "th.title": "Four skies over Targon", "th.lead": "Pick your theme, light or dark.",
+    "th.lavender": "Moonflower", "th.hydrangea": "Scryer's Bloom", "th.eucalyptus": "Honeyfruit", "th.cherry": "Spirit Blossom",
+    "th.dark": "Dark", "th.light": "Light", "th.alt": "MeepLab.gg in the {t} theme, {m}",
     "new.title": "What's new in {v}", "new.all": "Every version and its notes",
+    "faq.title": "Questions from the summit",
+    "q1": "Is it allowed?", "a1": "It only reads what League already shows you, through Riot's local interfaces. No game memory, no enemy timers, no advice mid-game.",
+    "q2": "Do I need an account?", "a2": "No. Open League and it connects. A Riot API key is optional, only to bring older games.",
+    "q3": "How do updates work?", "a3": "It updates itself, every update signed and checked.",
+    "q4": "macOS says it can't check the app", "a4": "Open it once, then System Settings → Privacy & Security → Open Anyway. Or install from Terminal with the command under the download button.",
+    "q5": "Windows says it protected my PC", "a5": "That's SmartScreen: More info → Run anyway. It's one portable file.",
+    "final.title": "Ready when the stars align.", "final.free": "Free",
     "inst.title": "Your download has started", "inst.retry": "Didn't start?", "inst.again": "Download again",
     "inst.mac1": "Open MeepLab.gg-macOS.dmg from your Downloads.", "inst.mac2": "Drag MeepLab.gg into Applications.",
-    "inst.mac3": "Open it. If macOS says it can't check the app, go to System Settings → Privacy & Security and click Open Anyway.",
-    "inst.mac4": "Open League: MeepLab.gg connects by itself. It updates on its own from now on.",
-    "inst.win1": "Open MeepLab.gg-Windows.exe from your Downloads (move it anywhere you like first).",
+    "inst.mac3": "Open it. If macOS can't check it: System Settings → Privacy & Security → Open Anyway.",
+    "inst.mac4": "Open League: MeepLab.gg connects by itself and updates on its own.",
+    "inst.win1": "Open MeepLab.gg-Windows.exe from your Downloads (move it anywhere first).",
     "inst.win2": "If \"Windows protected your PC\" appears: More info → Run anyway.",
-    "inst.win3": "Open League: MeepLab.gg connects by itself. It updates on its own from now on.",
-    "hero.eyebrow": "✦ A League of Legends lab · macOS & Windows",
-    "hero.title": 'Read the draft<br>like the <span class="glow">stars</span> do.',
-    "hero.lead": "MeepLab.gg watches your champ select and tells you what the draft really says: your team's odds, the picks that fit, the bans that hurt them, who swapped lanes, and a plan for the game. Free, local, and it updates itself.",
-    "card.favored": "FAVORED", "card.level": "Level", "card.comfort": "Comfort", "card.early": "Early", "card.mid": "Mid", "card.late": "Late",
-    "card.swap": "⇄ SWAP · Gwen top, Smolder bot",
-    "lab.title": "Inside the Lab",
-    "lab.lead": "Everything is computed on your computer from the League client itself and public meta data. No AI, no accounts, nothing about you is sent anywhere.",
-    "f1.t": "The draft's real odds", "f1.d": "Your team's win chance from millions of high-elo games, corrected by your own results. Early, mid and late game strength at a glance.",
-    "f2.t": "Picks and bans that fit", "f2.d": "The best champions for this exact draft, your own pool first. Click one to show it to your team, click again to lock it in.",
-    "f3.t": "Lane swaps and flex picks", "f3.d": "Spots the enemy player who went to a lane they never play, and who took theirs, before the loading screen does.",
-    "f4.t": "A plan for the game", "f4.d": "When your draft wins, what to watch in your lane and the right summoner spells, shown before the game starts.",
-    "f5.t": "A clean overlay", "f5.d": "Lanes, your build and the next item, Baron and Elder timers. Facts only, the way Riot's rules want it.",
-    "f6.t": "Learns from every game", "f6.d": "After each game it shows what decided it, minute by minute, and tunes itself to how you actually play.",
-    "clash.title": "Clash, scouted",
-    "clash.lead": "Your next opponent's pools before champ select: what each player mains, their rank, how they've played lately, and the bans that take their comfort picks away.",
-    "clash.t1": "Ranks as Riot shows them, both teams", "clash.t2": "Ban priority that updates as picks lock",
-    "clash.t3": "Each teammate's best pick from their own pool", "clash.t4": "Every Clash day saved: bracket, results and scouting",
-    "cc.ban": "Ban first", "cc.sub": "their comfort picks", "cc.r1": "Top · 54 games, 63% won", "cc.r2": "Jungle · 31 games, 58% won",
-    "cc.r3": "Mid · 22 games · lately 6 of 20", "cc.foot": "FAVORED · 57%",
-    "faq.title": "Questions from the summit",
-    "q1": "Is it allowed?", "a1": "MeepLab.gg only reads what the League client and the game already show you, through Riot's own local interfaces. It doesn't read the game's memory, doesn't track enemy cooldowns and never tells you what to do mid-game.",
-    "q2": "Do I need an account or an API key?", "a2": "No. Open League and MeepLab.gg connects on its own and imports your recent games. A Riot API key is optional, only to import older games.",
-    "q3": "How do updates work?", "a3": "The app checks for new versions every few hours and installs them by itself. Every update is signed and checked before it's installed.",
-    "q4": "macOS says it can't check the app", "a4": "MeepLab.gg isn't sold on the App Store. The first time, open it once, then go to System Settings → Privacy & Security and click Open Anyway. Or skip that: install it from Terminal with the command under the download button. After that it opens normally and updates itself.",
-    "q5": "Windows shows \"Windows protected your PC\"", "a5": "That's SmartScreen for new apps. Click \"More info\", then \"Run anyway\". It's a single portable file: no installer, nothing else to set up.",
-    "final.title": "Ready when the stars align.", "final.free": "Free",
+    "inst.win3": "Open League: MeepLab.gg connects by itself and updates on its own.",
     "footer.versions": "All versions",
     "footer.legal": "MeepLab.gg isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.",
     "dl.generic": "Download MeepLab.gg", "dl.for": "Download for {os}", "dl.free": "Free · macOS and Windows",
     "dl.anyOs": "For macOS and Windows computers", "dl.otherNote": "MeepLab.gg runs on a Mac or a Windows PC, next to the League client.",
     "dl.soon": "{os} version coming soon", "dl.follow": "Follow the releases", "dl.all": "All versions",
-    "dl.macReq": "macOS 15+, Apple Silicon & Intel", "dl.winReq": "Windows 10 and 11",
-    "dl.macDmg": "Open the .dmg and drag MeepLab.gg to Applications. The first time you open the app, go to System Settings → Privacy & Security and click Open Anyway.",
-    "dl.macZip": "Unzip it and move MeepLab.gg to Applications. The first time you open the app, go to System Settings → Privacy & Security and click Open Anyway.",
-    "dl.win": "One portable file, no installer. If SmartScreen appears: More info → Run anyway.",
+    "dl.macReq": "macOS 15+", "dl.winReq": "Windows 10 and 11",
+    "dl.macDmg": "Drag it to Applications. First time: System Settings → Privacy & Security → Open Anyway.",
+    "dl.macZip": "Unzip it, move it to Applications. First time: System Settings → Privacy & Security → Open Anyway.",
+    "dl.win": "One portable file. If SmartScreen appears: More info → Run anyway.",
+    "alt.champselect": "MeepLab.gg during a champ select", "zoom.hint": "Drag to look around",
   },
   es: {
-    "nav.lab": "El Lab", "nav.clash": "Clash", "nav.see": "Pantallas", "nav.faq": "Preguntas", "nav.download": "Descargar",
+    "nav.features": "Funciones", "nav.themes": "Temas", "nav.faq": "Preguntas", "nav.download": "Descargar",
+    "hero.eyebrow": "✦ League of Legends · macOS y Windows",
+    "hero.title": 'Lee el draft como lo leen las <span class="glow">estrellas</span>.',
+    "hero.lead": "Las probabilidades reales de tu draft, los picks que encajan y qué decidió cada partida.",
+    "float.play": "JUEGA", "float.swap": "⇄ Líneas deducidas: Draven bot",
     "trust.free": "Gratis", "trust.local": "Funciona en tu computador", "trust.memory": "Nunca lee la memoria del juego", "trust.signed": "Actualizaciones firmadas",
     "trust.count": "{n} descargas",
-    "term.title": "Sin el aviso de macOS: instálala desde Terminal", "term.copy": "Copiar", "term.copied": "Copiado",
+    "term.title": "Sin avisos: instálala desde Terminal", "term.copy": "Copiar", "term.copied": "Copiado",
     "term.help": "Abre Terminal, pega y pulsa Enter. Deja MeepLab.gg en Aplicaciones y la abre.",
-    "see.title": "Así se ve", "see.lead": "Pantallas reales de la app, con una cuenta real.",
-    "see.t0": "Selección", "see.t1": "Revisión", "see.t2": "Insights", "see.t3": "Clash",
-    "see.c0": "Selección de campeones: las probabilidades del draft, tus mejores picks con su puntaje, bans, los cruces de línea y un plan para la partida.",
-    "see.c1": "Después de cada partida: qué la decidió, el oro por línea al minuto 14, los objetivos y los momentos clave.",
-    "see.c2": "Tus LP en la temporada y lo que dicen tus partidas: dónde pierdes, ventajas botadas y remontadas.",
-    "see.c3": "Cada día de Clash guardado: la llave, cada ronda y hasta dónde llegaste.",
+    "s1.t": "Abre League", "s1.d": "MeepLab.gg se conecta sola",
+    "s2.t": "Draftea con las probabilidades", "s2.d": "Picks, bans y un plan",
+    "s3.t": "Aprende de cada partida", "s3.d": "Qué la decidió, y tus LP",
+    "ft1.k": "Selección de campeones", "ft1.t": "Los mejores picks para este draft", "ft1.d": "Puntuados en general y en línea, primero tu pool.",
+    "ft1.c1": "1 clic lo muestra, 2 lo fijan", "ft1.c2": "Cambios de línea detectados", "ft1.c3": "Bans que les duelen", "ft1.c4": "Un plan de partida",
+    "ft2.k": "Después de la partida", "ft2.t": "Qué la decidió", "ft2.d": "Líneas al 14', objetivos, el oro y los momentos clave.",
+    "ft2.c1": "AFKs detectados", "ft2.c2": "Dodges guardados", "ft2.c3": "Tus LP, ajustables",
+    "ft3.k": "Tendencias", "ft3.t": "Tus partidas, contadas como historia", "ft3.d": "Tu mejor pick, tu mejor hora y cuándo tomar un descanso.",
+    "ft3.c1": "Tilt tras derrotas", "ft3.c2": "Remontadas", "ft3.c3": "LP en la temporada",
+    "ft4.k": "Clash", "ft4.t": "Explorado antes, guardado después", "ft4.d": "Sus picks de confianza para banear, y cada día de Clash con su llave.",
+    "ft4.c1": "Rangos de ambos equipos", "ft4.c2": "Prioridad de bans", "ft4.c3": "Tu camino y puesto",
+    "ft5.k": "ARAM Clash", "ft5.t": "Campeones al azar, un equipo sólido", "ft5.d": "Revisa la forma de tu equipo y señala el campeón del banco que llena el hueco.",
+    "ft6.k": "La primera vez", "ft6.t": "Un tour guiado", "ft6.d": "Cada parte de la app se ilumina y dice para qué sirve.",
+    "ft6.c1": "Inglés y español", "ft6.c2": "Texto hasta 175%",
+    "th.title": "Cuatro cielos sobre Targon", "th.lead": "Elige tu tema, claro u oscuro.",
+    "th.lavender": "Flor Lunar", "th.hydrangea": "Flor del Vidente", "th.eucalyptus": "Fruta de Miel", "th.cherry": "Flor Espiritual",
+    "th.dark": "Oscuro", "th.light": "Claro", "th.alt": "MeepLab.gg con el tema {t}, {m}",
     "new.title": "Novedades de la {v}", "new.all": "Todas las versiones y sus notas",
+    "faq.title": "Preguntas desde la cima",
+    "q1": "¿Está permitido?", "a1": "Solo lee lo que League ya te muestra, por las interfaces locales de Riot. Sin memoria del juego, sin tiempos rivales, sin consejos en partida.",
+    "q2": "¿Necesito una cuenta?", "a2": "No. Abre League y se conecta. La API key de Riot es opcional, solo para traer partidas antiguas.",
+    "q3": "¿Cómo se actualiza?", "a3": "Se actualiza sola, cada actualización firmada y verificada.",
+    "q4": "macOS dice que no puede verificar la app", "a4": "Ábrela una vez y luego Ajustes del Sistema → Privacidad y seguridad → Abrir igualmente. O instálala desde Terminal con el comando bajo el botón de descarga.",
+    "q5": "Windows dice que protegió mi PC", "a5": "Es SmartScreen: Más información → Ejecutar de todas formas. Es un solo archivo portable.",
+    "final.title": "Lista cuando se alineen las estrellas.", "final.free": "Gratis",
     "inst.title": "Tu descarga empezó", "inst.retry": "¿No empezó?", "inst.again": "Descargar de nuevo",
     "inst.mac1": "Abre MeepLab.gg-macOS.dmg desde Descargas.", "inst.mac2": "Arrastra MeepLab.gg a Aplicaciones.",
-    "inst.mac3": "Ábrela. Si macOS dice que no puede verificarla, ve a Ajustes del Sistema → Privacidad y seguridad y pulsa \"Abrir igualmente\".",
-    "inst.mac4": "Abre League: MeepLab.gg se conecta sola. Desde ahora se actualiza sola.",
+    "inst.mac3": "Ábrela. Si macOS no puede verificarla: Ajustes del Sistema → Privacidad y seguridad → Abrir igualmente.",
+    "inst.mac4": "Abre League: MeepLab.gg se conecta y se actualiza sola.",
     "inst.win1": "Abre MeepLab.gg-Windows.exe desde Descargas (muévelo antes a donde quieras).",
     "inst.win2": "Si aparece \"Windows protegió su PC\": Más información → Ejecutar de todas formas.",
-    "inst.win3": "Abre League: MeepLab.gg se conecta sola. Desde ahora se actualiza sola.",
-    "hero.eyebrow": "✦ Un laboratorio de League of Legends · macOS y Windows",
-    "hero.title": 'Lee el draft<br>como lo leen las <span class="glow">estrellas</span>.',
-    "hero.lead": "MeepLab.gg mira tu selección de campeones y te dice lo que el draft dice de verdad: las probabilidades de tu equipo, los picks que encajan, los bans que más les duelen, quién cambió de línea y un plan para la partida. Gratis, en tu computador, y se actualiza solo.",
-    "card.favored": "FAVORITO", "card.level": "Nivel", "card.comfort": "Comodidad", "card.early": "Inicio", "card.mid": "Medio", "card.late": "Final",
-    "card.swap": "⇄ CAMBIO · Gwen top, Smolder bot",
-    "lab.title": "Dentro del Lab",
-    "lab.lead": "Todo se calcula en tu computador, con el cliente de League y datos públicos del meta. Sin IA, sin cuentas, nada tuyo sale de tu equipo.",
-    "f1.t": "Las probabilidades reales", "f1.d": "La probabilidad de ganar de tu equipo según millones de partidas de elo alto, ajustada con tus propios resultados. La fuerza al inicio, en el medio y al final, de un vistazo.",
-    "f2.t": "Picks y bans que encajan", "f2.d": "Los mejores campeones para este draft exacto, primero los de tu pool. Un clic para mostrárselo a tu equipo, otro clic para fijarlo.",
-    "f3.t": "Cambios de línea y flex", "f3.d": "Detecta al rival que se fue a una línea que nunca juega, y a quién tomó la suya, antes que la pantalla de carga.",
-    "f4.t": "Un plan para la partida", "f4.d": "Cuando tu draft gana: qué vigilar en tu línea y los hechizos correctos, antes de que empiece la partida.",
-    "f5.t": "Un overlay limpio", "f5.d": "Líneas, tu build y el siguiente objeto, tiempos de Barón y Anciano. Solo datos, como lo piden las reglas de Riot.",
-    "f6.t": "Aprende de cada partida", "f6.d": "Después de cada partida te muestra qué la decidió, minuto a minuto, y se ajusta a cómo juegas de verdad.",
-    "clash.title": "Clash, explorado",
-    "clash.lead": "Los campeones de tu próximo rival antes de la selección: qué mainea cada jugador, su rango, cómo ha jugado últimamente y los bans que le quitan sus picks de confianza.",
-    "clash.t1": "Rangos como los muestra Riot, de ambos equipos", "clash.t2": "Prioridad de bans que cambia con cada pick",
-    "clash.t3": "El mejor pick de cada compañero, de su propio pool", "clash.t4": "Cada día de Clash guardado: llave, resultados y exploración",
-    "cc.ban": "Banea primero", "cc.sub": "sus picks de confianza", "cc.r1": "Top · 54 partidas, 63% ganadas", "cc.r2": "Jungla · 31 partidas, 58% ganadas",
-    "cc.r3": "Mid · 22 partidas · últimamente 6 de 20", "cc.foot": "FAVORITO · 57%",
-    "faq.title": "Preguntas desde la cima",
-    "q1": "¿Está permitido?", "a1": "MeepLab.gg solo lee lo que el cliente de League y el juego ya te muestran, por las interfaces locales de Riot. No lee la memoria del juego, no cuenta los tiempos de los rivales y nunca te dice qué hacer durante la partida.",
-    "q2": "¿Necesito una cuenta o una API key?", "a2": "No. Abre League y MeepLab.gg se conecta solo e importa tus partidas recientes. La API key de Riot es opcional, solo para importar partidas más antiguas.",
-    "q3": "¿Cómo se actualiza?", "a3": "La app busca versiones nuevas cada pocas horas y las instala sola. Cada actualización viene firmada y se verifica antes de instalarse.",
-    "q4": "macOS dice que no puede verificar la app", "a4": "MeepLab.gg no se vende en la App Store. La primera vez, ábrela una vez y luego ve a Ajustes del Sistema → Privacidad y seguridad y pulsa \"Abrir igualmente\". O sáltate eso: instálala desde Terminal con el comando que está bajo el botón de descarga. Después abre normal y se actualiza sola.",
-    "q5": "Windows muestra \"Windows protegió su PC\"", "a5": "Es SmartScreen con las apps nuevas. Pulsa \"Más información\" y luego \"Ejecutar de todas formas\". Es un solo archivo portable: sin instalador, nada más que configurar.",
-    "final.title": "Lista cuando se alineen las estrellas.", "final.free": "Gratis",
+    "inst.win3": "Abre League: MeepLab.gg se conecta y se actualiza sola.",
     "footer.versions": "Todas las versiones",
     "footer.legal": "MeepLab.gg no está respaldado por Riot Games y no refleja las opiniones de Riot Games ni de nadie oficialmente involucrado en producir o administrar las propiedades de Riot Games. Riot Games y todas las propiedades asociadas son marcas comerciales o marcas registradas de Riot Games, Inc.",
     "dl.generic": "Descargar MeepLab.gg", "dl.for": "Descargar para {os}", "dl.free": "Gratis · macOS y Windows",
     "dl.anyOs": "Para computadores con macOS y Windows", "dl.otherNote": "MeepLab.gg funciona en un Mac o un PC con Windows, junto al cliente de League.",
     "dl.soon": "Versión para {os} muy pronto", "dl.follow": "Sigue las versiones", "dl.all": "Todas las versiones",
-    "dl.macReq": "macOS 15+, Apple Silicon e Intel", "dl.winReq": "Windows 10 y 11",
-    "dl.macDmg": "Abre el .dmg y arrastra MeepLab.gg a Aplicaciones. La primera vez que abras la app, ve a Ajustes del Sistema → Privacidad y seguridad y pulsa \"Abrir igualmente\".",
-    "dl.macZip": "Descomprímelo y mueve MeepLab.gg a Aplicaciones. La primera vez que abras la app, ve a Ajustes del Sistema → Privacidad y seguridad y pulsa \"Abrir igualmente\".",
-    "dl.win": "Un solo archivo portable, sin instalador. Si aparece SmartScreen: Más información → Ejecutar de todas formas.",
+    "dl.macReq": "macOS 15+", "dl.winReq": "Windows 10 y 11",
+    "dl.macDmg": "Arrástrala a Aplicaciones. La primera vez: Ajustes del Sistema → Privacidad y seguridad → Abrir igualmente.",
+    "dl.macZip": "Descomprímela y muévela a Aplicaciones. La primera vez: Ajustes del Sistema → Privacidad y seguridad → Abrir igualmente.",
+    "dl.win": "Un solo archivo portable. Si aparece SmartScreen: Más información → Ejecutar de todas formas.",
+    "alt.champselect": "MeepLab.gg durante una selección de campeones", "zoom.hint": "Arrastra para recorrerla",
   },
 };
 
@@ -124,6 +119,12 @@ function applyLang() {
   document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
   document.querySelectorAll("[data-i18n-html]").forEach((el) => (el.innerHTML = t(el.dataset.i18nHtml)));
   document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  // Screenshots of the app in the page's language.
+  document.querySelectorAll("img[data-shot]").forEach((img) => {
+    const src = `/shots/${lang}/${img.dataset.shot}.jpg`;
+    if (!img.src.endsWith(src)) img.src = src;
+    if (I18N.en["alt." + img.dataset.shot]) img.alt = t("alt." + img.dataset.shot);
+  });
   onLang.forEach((f) => f());
 }
 document.querySelectorAll(".lang button").forEach((b) =>
@@ -133,6 +134,52 @@ document.querySelectorAll(".lang button").forEach((b) =>
     applyLang();
   })
 );
+
+// Themes: the same screen in each of the app's four themes, light or dark.
+(() => {
+  const img = document.getElementById("theme-img");
+  const themes = [...document.querySelectorAll("[data-theme]")].map((b) => b.dataset.theme);
+  const modes = ["dark", "light"];
+  let theme = "lavender", mode = "dark";
+  const show = () => {
+    img.style.opacity = ".35";
+    const want = `/shots/themes/${theme}-${mode}.jpg`;
+    const next = new Image();
+    // Only the last choice is shown, even when an earlier picture finishes loading after it.
+    next.onload = () => { if (want === `/shots/themes/${theme}-${mode}.jpg`) { img.src = want; img.style.opacity = "1"; } };
+    next.src = want;
+    img.alt = t("th.alt", { t: t("th." + theme), m: t("th." + mode).toLowerCase() });
+    document.querySelectorAll("[data-theme]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.theme === theme)));
+    document.querySelectorAll("[data-mode]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === mode)));
+  };
+  document.querySelectorAll("[data-theme]").forEach((b) => b.addEventListener("click", () => { theme = b.dataset.theme; show(); }));
+  document.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => { mode = b.dataset.mode; show(); }));
+  // Load the other themes once the page is idle, so switching is instant.
+  addEventListener("load", () => setTimeout(() => themes.forEach((th) => modes.forEach((m) => { new Image().src = `/shots/themes/${th}-${m}.jpg`; })), 1500));
+  onLang.push(() => (img.alt = t("th.alt", { t: t("th." + theme), m: t("th." + mode).toLowerCase() })));
+  show();
+})();
+
+// Tap a screenshot to see it full size (on a phone it opens at its real size, to drag around).
+(() => {
+  const dlg = document.getElementById("zoom");
+  const big = dlg.querySelector("img");
+  const close = () => dlg.close();
+  document.querySelectorAll(".shot img, .window img").forEach((img) =>
+    img.addEventListener("click", () => {
+      big.src = img.currentSrc || img.src;
+      big.alt = img.alt;
+      // Phones: about twice the screen's width, so the app's text is readable.
+      big.style.width = innerWidth < 900 ? Math.min(img.naturalWidth || 1500, innerWidth * 2.4) + "px" : "";
+      if (typeof dlg.showModal === "function") dlg.showModal();
+      const sc = dlg.querySelector(".zoom-scroll");
+      sc.scrollLeft = 0; sc.scrollTop = 0;
+    })
+  );
+  dlg.querySelector(".close").addEventListener("click", close);
+  big.addEventListener("click", close);
+})();
+
 applyLang();
 
 // The sky: twinkling stars, constellations that slowly breathe, comets, and starlight rising from the summit.
@@ -355,32 +402,7 @@ applyLang();
   render();
 })();
 
-// Screens: tabs over real app screenshots.
-(() => {
-  const shots = [
-    { src: "/shots/champselect.jpg", w: 1920, h: 755, title: "MeepLab.gg — Champ select" },
-    { src: "/shots/history.jpg", w: 1498, h: 935, title: "MeepLab.gg — History" },
-    { src: "/shots/insights.jpg", w: 1498, h: 935, title: "MeepLab.gg — Insights" },
-    { src: "/shots/clash.jpg", w: 1498, h: 935, title: "MeepLab.gg — Clash" },
-  ];
-  let current = 0;
-  const img = document.getElementById("shot-img");
-  const tabs = [...document.querySelectorAll(".tabs button")];
-  function show(i) {
-    current = i;
-    const s = shots[i];
-    img.src = s.src; img.width = s.w; img.height = s.h;
-    img.alt = s.title;
-    document.getElementById("shot-title").textContent = s.title;
-    document.getElementById("shot-caption").textContent = t("see.c" + i);
-    tabs.forEach((b, j) => b.setAttribute("aria-selected", String(i === j)));
-  }
-  tabs.forEach((b, i) => b.addEventListener("click", () => show(i)));
-  shots.slice(1).forEach((s) => { const p = new Image(); p.src = s.src; });
-  onLang.push(() => show(current));
-  show(0);
-})();
-
+// Copy the Terminal install command.
 // Copy the Terminal install command.
 document.getElementById("term-copy").addEventListener("click", async (e) => {
   const b = e.currentTarget;
