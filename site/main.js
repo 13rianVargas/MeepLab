@@ -121,7 +121,7 @@ function applyLang() {
   document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
   // Screenshots of the app in the page's language.
   document.querySelectorAll("img[data-shot]").forEach((img) => {
-    const src = `/shots/${lang}/${img.dataset.shot}.jpg`;
+    const src = `/shots/${lang}/${img.dataset.shot}.jpg?v=0.4.2`;
     if (!img.src.endsWith(src)) img.src = src;
     if (I18N.en["alt." + img.dataset.shot]) img.alt = t("alt." + img.dataset.shot);
   });
