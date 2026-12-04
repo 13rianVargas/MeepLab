@@ -3,12 +3,12 @@
 # Downloaded this way (not by a browser), macOS doesn't ask "Apple could not verify…" the first time.
 # Usage: curl -fsSL https://meeplab-gg.vercel.app/install.sh | bash
 set -euo pipefail
-URL="https://github.com/13rianVargas/MeepLab/releases/latest/download/MeepLab.zip"
+URL="https://github.com/13rianVargas/MeepLab/releases/latest/download/MeepLab-install.zip"
 DEST="/Applications/MeepLab.app"
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
 
-[[ $(uname) == Darwin ]] || { echo "This installer is for macOS. On Windows, download MeepLab from https://meeplab-gg.vercel.app"; exit 1; }
+[[ $(uname) == Darwin ]] || { echo "This installer is for macOS. On Windows, get MeepLab from the Microsoft Store: https://meeplab-gg.vercel.app"; exit 1; }
 echo "Downloading MeepLab…"
 curl -fL --progress-bar "$URL" -o "$TMP/MeepLab.zip"
 ditto -x -k "$TMP/MeepLab.zip" "$TMP"

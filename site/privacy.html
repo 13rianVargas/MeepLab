@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MeepLab · Privacy</title>
+  <meta name="description" content="What MeepLab keeps, what it connects to, and what it never does.">
+  <link rel="icon" href="/favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=0.4.7">
+  <style>
+    .privacy { max-width: 760px; margin: 0 auto; padding: 48px 24px 80px; line-height: 1.6; }
+    .privacy h1 { font-family: Cinzel, Georgia, serif; margin-bottom: 4px; }
+    .privacy h2 { margin-top: 32px; }
+    .privacy .updated, .privacy .switch { opacity: 0.75; font-size: 0.95em; }
+    .privacy li { margin: 6px 0; }
+    .privacy section + section { margin-top: 64px; padding-top: 32px; border-top: 1px solid rgba(255, 255, 255, 0.15); }
+  </style>
+</head>
+<body>
+  <main class="privacy">
+    <p class="switch"><a href="/">← MeepLab</a> · <a href="#en">English</a> · <a href="#es">Español</a></p>
+
+    <section id="en" lang="en">
+      <h1>Privacy</h1>
+      <p class="updated">Last updated December 4, 2026</p>
+      <p>MeepLab is a League of Legends draft analyzer that runs on your computer (macOS and Windows). It has no accounts,
+        no ads and no analytics, and there is no MeepLab server: nothing you do in the app is sent to us.</p>
+
+      <h2>What stays on your computer</h2>
+      <ul>
+        <li>Your games, ranks, LP, settings and the app's predictions, in the app's own folder.</li>
+        <li>Your Riot API key, if you add one: in the macOS Keychain, or encrypted with Windows' data protection.</li>
+        <li>Other players: during champ select MeepLab shows what the League client shows. It doesn't keep other players'
+          names or Riot IDs.</li>
+      </ul>
+      <p>Uninstalling MeepLab and deleting its folder removes all of it.</p>
+
+      <h2>What it connects to</h2>
+      <ul>
+        <li><strong>The League client on your computer</strong> (127.0.0.1): champ select, your games and your rank. It
+          never reads the game's memory.</li>
+        <li><strong>Riot's Data Dragon and Community Dragon</strong>: champion, item and rune data and images.</li>
+        <li><strong>DraftGap</strong>: a public dataset of champion statistics. Nothing about you is sent.</li>
+        <li><strong>The Riot Games API</strong>, only if you add your own API key: your match history, requested with your
+          key.</li>
+        <li><strong>GitHub</strong> (the Mac app): checks for and downloads signed updates. The Microsoft Store version is
+          updated by the Store.</li>
+        <li><strong>Connection check</strong>: pings your last game's server and 1.1.1.1 to measure latency.</li>
+      </ul>
+      <p>These services see your IP address, as for any connection, under their own privacy policies.</p>
+
+      <h2>This website</h2>
+      <p>No cookies and no tracking. Your browser reads the latest version from GitHub's public API and loads fonts from
+        Google Fonts; the site's host (Vercel) keeps standard server logs.</p>
+
+      <h2>Children</h2>
+      <p>MeepLab collects no personal information from anyone, children included.</p>
+
+      <h2>Contact</h2>
+      <p>Questions or requests: <a href="https://github.com/13rianVargas/MeepLab/issues">open an issue on GitHub</a>.</p>
+
+      <p class="updated">MeepLab isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or
+        anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated
+        properties are trademarks or registered trademarks of Riot Games, Inc.</p>
+    </section>
+
+    <section id="es" lang="es">
+      <h1>Privacidad</h1>
+      <p class="updated">Última actualización: 4 de diciembre de 2026</p>
+      <p>MeepLab es un analizador de drafts de League of Legends que funciona en tu computador (macOS y Windows). No tiene
+        cuentas, ni anuncios, ni analíticas, y no existe un servidor de MeepLab: nada de lo que haces en la app nos llega.</p>
+
+      <h2>Lo que se queda en tu computador</h2>
+      <ul>
+        <li>Tus partidas, rangos, PL, ajustes y las predicciones de la app, en la carpeta de la app.</li>
+        <li>Tu key de la API de Riot, si agregas una: en el Llavero de macOS, o cifrada con la protección de datos de
+          Windows.</li>
+        <li>Otros jugadores: en champ select MeepLab muestra lo que muestra el cliente de League. No guarda nombres ni
+          Riot IDs de otros jugadores.</li>
+      </ul>
+      <p>Si desinstalas MeepLab y borras su carpeta, se borra todo.</p>
+
+      <h2>Con qué se conecta</h2>
+      <ul>
+        <li><strong>El cliente de League en tu computador</strong> (127.0.0.1): champ select, tus partidas y tu rango.
+          Nunca lee la memoria del juego.</li>
+        <li><strong>Data Dragon y Community Dragon de Riot</strong>: datos e imágenes de campeones, objetos y runas.</li>
+        <li><strong>DraftGap</strong>: datos públicos de estadísticas de campeones. No se envía nada sobre ti.</li>
+        <li><strong>La API de Riot Games</strong>, solo si agregas tu propia key: tu historial de partidas, pedido con tu
+          key.</li>
+        <li><strong>GitHub</strong> (la app de Mac): busca y descarga actualizaciones firmadas. La versión de Microsoft
+          Store se actualiza desde la Store.</li>
+        <li><strong>Prueba de conexión</strong>: hace ping al servidor de tu última partida y a 1.1.1.1 para medir la
+          latencia.</li>
+      </ul>
+      <p>Estos servicios ven tu dirección IP, como en cualquier conexión, según sus propias políticas de privacidad.</p>
+
+      <h2>Esta web</h2>
+      <p>Sin cookies y sin rastreo. Tu navegador lee la última versión desde la API pública de GitHub y carga fuentes de
+        Google Fonts; el hosting de la web (Vercel) guarda registros normales del servidor.</p>
+
+      <h2>Menores</h2>
+      <p>MeepLab no recoge información personal de nadie, menores incluidos.</p>
+
+      <h2>Contacto</h2>
+      <p>Preguntas o solicitudes: <a href="https://github.com/13rianVargas/MeepLab/issues">abre un issue en GitHub</a>.</p>
+
+      <p class="updated">MeepLab no está respaldada por Riot Games y no refleja las opiniones de Riot Games ni de nadie
+        involucrado oficialmente en producir o gestionar propiedades de Riot Games. Riot Games y todas sus propiedades
+        asociadas son marcas comerciales o marcas registradas de Riot Games, Inc.</p>
+    </section>
+  </main>
+</body>
+</html>

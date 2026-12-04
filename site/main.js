@@ -8,6 +8,7 @@ const I18N = {
     "hero.title": 'Read the draft like the <span class="glow">stars</span> do.',
     "hero.lead": "Your draft's real odds, the picks that fit, and what decided every game.",
     "trust.free": "Free", "trust.local": "Runs on your computer", "trust.memory": "Never reads game memory", "trust.signed": "Signed auto-updates",
+    "trust.count": "{n} downloads",
     "term.title": "No warnings: install from Terminal", "term.copy": "Copy", "term.copied": "Copied",
     "term.help": "Open Terminal, paste and press Return. It puts MeepLab in Applications and opens it.",
     "s1.t": "Open League", "s1.d": "MeepLab connects by itself",
@@ -33,7 +34,7 @@ const I18N = {
     "q2": "Do I need an account?", "a2": "No. Open League and it connects. A Riot API key is optional, only to bring older games.",
     "q3": "How do updates work?", "a3": "It updates itself, every update signed and checked.",
     "q4": "macOS says it can't check the app", "a4": "Open it once, then System Settings → Privacy & Security → Open Anyway. Or install from Terminal with the command under the download button.",
-    "q5": "Windows says it protected my PC", "a5": "That's SmartScreen: More info → Run anyway. It's one portable file.",
+    "q5": "Where do I get it on Windows?", "a5": "From the Microsoft Store: it installs and updates there, and Windows trusts it (no SmartScreen warning).",
     "final.title": "Ready when the stars align.", "final.free": "Free",
     "inst.title": "Your download has started", "inst.retry": "Didn't start?", "inst.again": "Download again",
     "inst.mac1": "Open MeepLab.dmg from your Downloads.", "inst.mac2": "Drag MeepLab into Applications.",
@@ -42,7 +43,7 @@ const I18N = {
     "inst.win1": "Open MeepLab.exe from your Downloads (move it anywhere first).",
     "inst.win2": "If \"Windows protected your PC\" appears: More info → Run anyway.",
     "inst.win3": "Open League: MeepLab connects by itself and updates on its own.",
-    "footer.versions": "All versions",
+    "footer.versions": "All versions", "footer.privacy": "Privacy",
     "footer.legal": "MeepLab isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.",
     "dl.generic": "Download MeepLab", "dl.for": "Download for {os}", "dl.free": "Free · macOS and Windows",
     "dl.anyOs": "For macOS and Windows computers", "dl.otherNote": "MeepLab runs on a Mac or a Windows PC, next to the League client.",
@@ -51,6 +52,9 @@ const I18N = {
     "dl.macDmg": "Drag it to Applications. First time: System Settings → Privacy & Security → Open Anyway.",
     "dl.macZip": "Unzip it, move it to Applications. First time: System Settings → Privacy & Security → Open Anyway.",
     "dl.win": "One portable file. If SmartScreen appears: More info → Run anyway.",
+    "dl.store": "Get it from Microsoft Store", "dl.storeSub": "Windows 10 and 11 · installs and updates through the Store",
+    "dl.storeNote": "Free. The Store installs it and keeps it up to date.",
+    "dl.storeSoon": "Windows: coming soon to Microsoft Store", "dl.storeSoonSub": "The Windows version is on its way to the Microsoft Store",
     "alt.champselect": "MeepLab during a champ select", "zoom.hint": "Drag to look around",
   },
   es: {
@@ -59,6 +63,7 @@ const I18N = {
     "hero.title": 'Lee el draft como lo leen las <span class="glow">estrellas</span>.',
     "hero.lead": "Las probabilidades reales de tu draft, los picks que encajan y qué decidió cada partida.",
     "trust.free": "Gratis", "trust.local": "Funciona en tu computador", "trust.memory": "Nunca lee la memoria del juego", "trust.signed": "Actualizaciones firmadas",
+    "trust.count": "{n} descargas",
     "term.title": "Sin avisos: instálala desde Terminal", "term.copy": "Copiar", "term.copied": "Copiado",
     "term.help": "Abre Terminal, pega y pulsa Enter. Deja MeepLab en Aplicaciones y la abre.",
     "s1.t": "Abre League", "s1.d": "MeepLab se conecta sola",
@@ -84,7 +89,7 @@ const I18N = {
     "q2": "¿Necesito una cuenta?", "a2": "No. Abre League y se conecta. La API key de Riot es opcional, solo para traer partidas antiguas.",
     "q3": "¿Cómo se actualiza?", "a3": "Se actualiza sola, cada actualización firmada y verificada.",
     "q4": "macOS dice que no puede verificar la app", "a4": "Ábrela una vez y luego Ajustes del Sistema → Privacidad y seguridad → Abrir igualmente. O instálala desde Terminal con el comando bajo el botón de descarga.",
-    "q5": "Windows dice que protegió mi PC", "a5": "Es SmartScreen: Más información → Ejecutar de todas formas. Es un solo archivo portable.",
+    "q5": "¿Dónde la consigo en Windows?", "a5": "En Microsoft Store: se instala y se actualiza ahí, y Windows confía en ella (sin aviso de SmartScreen).",
     "final.title": "Lista cuando se alineen las estrellas.", "final.free": "Gratis",
     "inst.title": "Tu descarga empezó", "inst.retry": "¿No empezó?", "inst.again": "Descargar de nuevo",
     "inst.mac1": "Abre MeepLab.dmg desde Descargas.", "inst.mac2": "Arrastra MeepLab a Aplicaciones.",
@@ -93,7 +98,7 @@ const I18N = {
     "inst.win1": "Abre MeepLab.exe desde Descargas (muévelo antes a donde quieras).",
     "inst.win2": "Si aparece \"Windows protegió su PC\": Más información → Ejecutar de todas formas.",
     "inst.win3": "Abre League: MeepLab se conecta y se actualiza sola.",
-    "footer.versions": "Todas las versiones",
+    "footer.versions": "Todas las versiones", "footer.privacy": "Privacidad",
     "footer.legal": "MeepLab no está respaldado por Riot Games y no refleja las opiniones de Riot Games ni de nadie oficialmente involucrado en producir o administrar las propiedades de Riot Games. Riot Games y todas las propiedades asociadas son marcas comerciales o marcas registradas de Riot Games, Inc.",
     "dl.generic": "Descargar MeepLab", "dl.for": "Descargar para {os}", "dl.free": "Gratis · macOS y Windows",
     "dl.anyOs": "Para computadores con macOS y Windows", "dl.otherNote": "MeepLab funciona en un Mac o un PC con Windows, junto al cliente de League.",
@@ -102,6 +107,9 @@ const I18N = {
     "dl.macDmg": "Arrástrala a Aplicaciones. La primera vez: Ajustes del Sistema → Privacidad y seguridad → Abrir igualmente.",
     "dl.macZip": "Descomprímela y muévela a Aplicaciones. La primera vez: Ajustes del Sistema → Privacidad y seguridad → Abrir igualmente.",
     "dl.win": "Un solo archivo portable. Si aparece SmartScreen: Más información → Ejecutar de todas formas.",
+    "dl.store": "Consíguela en Microsoft Store", "dl.storeSub": "Windows 10 y 11 · se instala y se actualiza desde la Store",
+    "dl.storeNote": "Gratis. La Store la instala y la mantiene al día.",
+    "dl.storeSoon": "Windows: muy pronto en Microsoft Store", "dl.storeSoonSub": "La versión de Windows va en camino a Microsoft Store",
     "alt.champselect": "MeepLab durante una selección de campeones", "zoom.hint": "Arrastra para recorrerla",
   },
 };
@@ -335,8 +343,8 @@ applyLang();
   requestAnimationFrame(draw);
 })();
 
-// Download button: the latest stable release for the visitor's system (the .dmg on macOS, the .exe on Windows).
-// Betas are never offered here: testers get them through "Get beta versions" in the app.
+// Download button: on a Mac the latest stable release's .dmg; on Windows the Microsoft Store (the only Windows version
+// offered: Windows trusts what the Store signs). Betas are never offered here: testers get them in the app.
 (async () => {
   const REPO = "13rianVargas/MeepLab";
   const page = `https://github.com/${REPO}/releases`;
@@ -344,6 +352,8 @@ applyLang();
   const os = /Mac/i.test(navigator.platform) || /Mac OS X/.test(ua) ? "mac" : /Win/i.test(navigator.platform) || /Windows/.test(ua) ? "windows" : "other";
   const $ = (id) => document.getElementById(id);
   const names = { mac: "macOS", windows: "Windows" };
+  // The Store listing (https://apps.microsoft.com/detail/<Store ID>) once it's published; empty: "coming soon".
+  const STORE_URL = "";
 
   // MeepLab.dmg / MeepLab.exe since 0.4.5; the older names, in case the latest release is ever an older one.
   const pick = (assets, kind) =>
@@ -352,16 +362,28 @@ applyLang();
         assets.find((a) => a.name === "MeepLab.zip") || assets.find((a) => /macOS\.zip$|^MeepLab\.zip$/i.test(a.name))
       : assets.find((a) => a.name === "MeepLab.exe") || assets.find((a) => /\.exe$/i.test(a.name));
 
-  // No download counter: GitHub counts every fetch of a file (the apps' own updates, tests), not people.
-  let latest = null;
+  // Downloads by people only: since 0.4.7 the website's button gets MeepLab.dmg and its Terminal install gets
+  // MeepLab-install.zip, files nothing else fetches (the apps update with MeepLab.zip / MeepLab.exe, and releases are
+  // never tested by downloading these two). GitHub counts every download, so earlier releases (tests, updates) are left
+  // out. Shown from MIN_SHOWN on. The Store counts Windows installs in Partner Center.
+  const MIN_SHOWN = 25;
+  const counted = (tag) => {
+    const v = tag.replace(/^v/, "").split("-")[0].split(".").map(Number);
+    return v[0] > 0 || v[1] > 4 || (v[1] === 4 && v[2] >= 7);
+  };
+  let latest = null, downloads = 0;
   try {
-    const r = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=20`);
+    const r = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100`);
     const list = r.ok ? await r.json() : [];
+    for (const rel of list)
+      if (/^v\d/.test(rel.tag_name) && counted(rel.tag_name))
+        for (const a of rel.assets || []) if (a.name === "MeepLab.dmg" || a.name === "MeepLab-install.zip") downloads += a.download_count;
     latest = list.find((x) => !x.draft && !x.prerelease && /^v\d/.test(x.tag_name)) || null;
   } catch (e) {}
   const mb = (bytes) => (bytes / 1048576).toFixed(1) + " MB";
 
   const link = (kind) => {
+    if (kind === "windows") return STORE_URL ? { url: STORE_URL, store: true } : null;
     const a = latest && pick(latest.assets || [], kind);
     return a ? { url: a.browser_download_url, version: latest.tag_name, size: a.size } : null;
   };
@@ -381,7 +403,12 @@ applyLang();
     $("dl-term").hidden = os !== "mac";
     $("dl-term").title = t("term.help");
     $("dl-icon").textContent = os === "mac" ? "✦" : "⊞";
-    if (mine) {
+    if (os === "windows") {
+      $("dl-label").textContent = $("dl-final-label").textContent = t(mine ? "dl.store" : "dl.storeSoon");
+      $("dl-sub").textContent = t(mine ? "dl.storeSub" : "dl.storeSoonSub");
+      main.href = finalBtn.href = mine ? mine.url : "#";
+      note.textContent = mine ? t("dl.storeNote") : "";
+    } else if (mine) {
       $("dl-label").textContent = $("dl-final-label").textContent = t("dl.for", { os: names[os] });
       $("dl-sub").textContent = `${mine.version} · ${mb(mine.size)} · ${t(os === "mac" ? "dl.macReq" : "dl.winReq")}`;
       main.href = finalBtn.href = mine.url;
@@ -392,8 +419,16 @@ applyLang();
       main.href = finalBtn.href = page;
       note.textContent = "";
     }
-    other.textContent = theirs ? t("dl.for", { os: names[theirsKind] }) : t("dl.all");
-    other.href = theirs ? theirs.url : page;
+    if (theirsKind === "windows") {
+      other.textContent = t(theirs ? "dl.store" : "dl.storeSoon");
+      if (theirs) other.href = theirs.url; else other.removeAttribute("href");
+    } else {
+      other.textContent = theirs ? t("dl.for", { os: names[theirsKind] }) : t("dl.all");
+      other.href = theirs ? theirs.url : page;
+    }
+    const count = $("dl-count");
+    count.hidden = downloads < MIN_SHOWN;
+    count.textContent = t("trust.count", { n: downloads.toLocaleString(lang) });
     renderNotes();
   }
 
@@ -430,6 +465,7 @@ applyLang();
   for (const id of ["dl-main", "dl-final", "dl-other"])
     $(id).addEventListener("click", (e) => {
       const href = e.currentTarget.href;
+      if (!href || href.endsWith("#")) { e.preventDefault(); return; }
       const kind = /\.dmg$|\.zip$/i.test(href) ? "mac" : /\.exe$/i.test(href) ? "windows" : null;
       if (kind) guide(kind, href);
     });
