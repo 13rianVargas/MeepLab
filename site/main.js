@@ -20,7 +20,7 @@ const I18N = {
     "ft2.k": "After the game", "ft2.t": "What decided it", "ft2.d": "Lanes at 14', objectives, the gold swing and the key moments.",
     "ft2.c1": "AFKs found", "ft2.c2": "Dodges saved", "ft2.c3": "Your LP, adjustable",
     "ft3.k": "Trends", "ft3.t": "Your games, told as a story", "ft3.d": "Your best pick, your best hour, and when to take a break.",
-    "ft3.c1": "Tilt after losses", "ft3.c2": "Comebacks", "ft3.c3": "LP over the season",
+    "ft3.c1": "Tilt after losses", "ft3.c2": "Comebacks", "ft3.c3": "LP over the season", "ft3.c4": "When to play or rest",
     "ft4.k": "Clash", "ft4.t": "Scouted before, saved after", "ft4.d": "Their comfort picks to ban, and every Clash day with its bracket.",
     "ft4.c1": "Ranks of both teams", "ft4.c2": "Ban priority", "ft4.c3": "Your path and place",
     "ft5.k": "ARAM Clash", "ft5.t": "Random champions, a solid team", "ft5.d": "Checks your team's shape and points at the bench champion that fills the gap.",
@@ -73,7 +73,7 @@ const I18N = {
     "ft2.k": "Después de la partida", "ft2.t": "Qué la decidió", "ft2.d": "Líneas al 14', objetivos, el oro y los momentos clave.",
     "ft2.c1": "AFKs detectados", "ft2.c2": "Dodges guardados", "ft2.c3": "Tus LP, ajustables",
     "ft3.k": "Tendencias", "ft3.t": "Tus partidas, contadas como historia", "ft3.d": "Tu mejor pick, tu mejor hora y cuándo tomar un descanso.",
-    "ft3.c1": "Tilt tras derrotas", "ft3.c2": "Remontadas", "ft3.c3": "LP en la temporada",
+    "ft3.c1": "Tilt tras derrotas", "ft3.c2": "Remontadas", "ft3.c3": "LP en la temporada", "ft3.c4": "Cuándo jugar o descansar",
     "ft4.k": "Clash", "ft4.t": "Explorado antes, guardado después", "ft4.d": "Sus picks de confianza para banear, y cada día de Clash con su llave.",
     "ft4.c1": "Rangos de ambos equipos", "ft4.c2": "Prioridad de bans", "ft4.c3": "Tu camino y puesto",
     "ft5.k": "ARAM Clash", "ft5.t": "Campeones al azar, un equipo sólido", "ft5.d": "Revisa la forma de tu equipo y señala el campeón del banco que llena el hueco.",
@@ -121,7 +121,7 @@ function applyLang() {
   document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
   // Screenshots of the app in the page's language.
   document.querySelectorAll("img[data-shot]").forEach((img) => {
-    const src = `/shots/${lang}/${img.dataset.shot}.jpg?v=0.4.3`;
+    const src = `/shots/${lang}/${img.dataset.shot}.jpg?v=0.4.4`;
     if (!img.src.endsWith(src)) img.src = src;
     if (I18N.en["alt." + img.dataset.shot]) img.alt = t("alt." + img.dataset.shot);
   });
@@ -143,10 +143,10 @@ document.querySelectorAll(".lang button").forEach((b) =>
   let theme = "lavender", mode = "dark";
   const show = () => {
     img.style.opacity = ".35";
-    const want = `/shots/themes/${theme}-${mode}.jpg`;
+    const want = `/shots/themes/${theme}-${mode}.jpg?v=0.4.4`;
     const next = new Image();
     // Only the last choice is shown, even when an earlier picture finishes loading after it.
-    next.onload = () => { if (want === `/shots/themes/${theme}-${mode}.jpg`) { img.src = want; img.style.opacity = "1"; } };
+    next.onload = () => { if (want === `/shots/themes/${theme}-${mode}.jpg?v=0.4.4`) { img.src = want; img.style.opacity = "1"; } };
     next.src = want;
     img.alt = t("th.alt", { t: t("th." + theme), m: t("th." + mode).toLowerCase() });
     document.querySelectorAll("[data-theme]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.theme === theme)));
@@ -155,7 +155,7 @@ document.querySelectorAll(".lang button").forEach((b) =>
   document.querySelectorAll("[data-theme]").forEach((b) => b.addEventListener("click", () => { theme = b.dataset.theme; show(); }));
   document.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => { mode = b.dataset.mode; show(); }));
   // Load the other themes once the page is idle, so switching is instant.
-  addEventListener("load", () => setTimeout(() => themes.forEach((th) => modes.forEach((m) => { new Image().src = `/shots/themes/${th}-${m}.jpg`; })), 1500));
+  addEventListener("load", () => setTimeout(() => themes.forEach((th) => modes.forEach((m) => { new Image().src = `/shots/themes/${th}-${m}.jpg?v=0.4.4`; })), 1500));
   onLang.push(() => (img.alt = t("th.alt", { t: t("th." + theme), m: t("th." + mode).toLowerCase() })));
   show();
 })();
