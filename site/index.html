@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css?v=0.4.4">
+  <link rel="stylesheet" href="/style.css?v=0.4.4-2">
 </head>
 <body>
   <canvas id="sky" aria-hidden="true"></canvas>
@@ -34,40 +34,49 @@
 
   <main id="top">
     <section class="hero">
-      <svg class="targon" viewBox="0 -700 1440 1220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-        <defs>
-          <linearGradient id="beam" x1="0" y1="1" x2="0" y2="0">
-            <stop offset="0" stop-color="#fff1c9" stop-opacity=".9"/>
-            <stop offset=".3" stop-color="#ffd98a" stop-opacity=".35"/>
-            <stop offset="1" stop-color="#b48cff" stop-opacity="0"/>
-          </linearGradient>
-          <linearGradient id="peak" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#43319a"/>
-            <stop offset=".5" stop-color="#2a1d68"/>
-            <stop offset="1" stop-color="#140c38"/>
-          </linearGradient>
-          <linearGradient id="far" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#2c1f6a" stop-opacity=".85"/>
-            <stop offset="1" stop-color="#1a1145" stop-opacity=".9"/>
-          </linearGradient>
-          <radialGradient id="summit" cx=".5" cy=".5" r=".5">
-            <stop offset="0" stop-color="#fff6da"/>
-            <stop offset=".35" stop-color="#ffd98a" stop-opacity=".55"/>
-            <stop offset="1" stop-color="#ffd98a" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-        <polygon class="beam" points="996,-40 1024,-40 1170,-700 850,-700" fill="url(#beam)"/>
-        <polygon class="beam thin" points="1005,-40 1015,-40 1060,-700 960,-700" fill="url(#beam)"/>
-        <path d="M0 520 L0 250 L110 190 L220 230 L330 120 L430 190 L520 160 L620 230 L700 170 L760 210 L1240 200 L1330 130 L1440 190 L1440 520 Z" fill="url(#far)"/>
-        <path d="M300 520 L560 330 L660 360 L800 200 L900 230 L960 70 L1010 -40 L1062 80 L1120 200 L1200 230 L1300 330 L1440 380 L1440 520 Z" fill="url(#peak)"/>
-        <path d="M1010 -40 L1066 82 L1040 72 L1024 102 L1008 80 L990 104 L974 70 L950 82 Z" fill="#efe6ff" opacity=".92"/>
-        <circle class="summit" cx="1010" cy="-40" r="90" fill="url(#summit)"/>
-        <path d="M1010 -62 l6 15 15 6 -15 6 -6 15 -6 -15 -15 -6 15 -6z" fill="#fff6da"/>
-        <path d="M0 520 L0 390 L170 330 L320 390 L470 320 L600 400 L740 360 L860 405 L1000 335 L1140 395 L1290 340 L1440 400 L1440 520 Z" fill="#110a2e"/>
-        <path d="M0 520 L0 462 L220 428 L420 468 L640 438 L860 468 L1080 430 L1300 464 L1440 444 L1440 520 Z" fill="#0a0620"/>
-      </svg>
 
       <div class="hero-copy">
+        <svg class="targon" viewBox="0 -700 1440 1140" aria-hidden="true">
+          <defs>
+            <linearGradient id="beam" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0" stop-color="#fff1c9" stop-opacity=".6"/>
+              <stop offset=".3" stop-color="#ffd98a" stop-opacity=".2"/>
+              <stop offset="1" stop-color="#b48cff" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="peak" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#43319a"/>
+              <stop offset=".35" stop-color="#2a1d68"/>
+              <stop offset=".7" stop-color="#140c38"/>
+            </linearGradient>
+            <linearGradient id="far" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2c1f6a" stop-opacity=".85"/>
+              <stop offset=".5" stop-color="#1a1145" stop-opacity=".9"/>
+            </linearGradient>
+            <radialGradient id="summit" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#fff6da"/>
+              <stop offset=".35" stop-color="#ffd98a" stop-opacity=".55"/>
+              <stop offset="1" stop-color="#ffd98a" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="fadeg" gradientUnits="userSpaceOnUse" x1="0" y1="190" x2="0" y2="430">
+              <stop offset="0" stop-color="#fff"/>
+              <stop offset="1" stop-color="#000"/>
+            </linearGradient>
+            <mask id="fade" maskUnits="userSpaceOnUse" x="-1300" y="-700" width="4000" height="1140">
+              <rect x="-1300" y="-700" width="4000" height="1140" fill="url(#fadeg)"/>
+            </mask>
+          </defs>
+          <polygon class="beam" points="416,0 444,0 590,-700 270,-700" fill="url(#beam)"/>
+          <polygon class="beam thin" points="425,0 435,0 480,-700 380,-700" fill="url(#beam)"/>
+          <g mask="url(#fade)">
+            <path d="M2700 440 L2700 188 L1440 188 L1330 150 L1220 176 L1110 104 L1010 150 L920 130 L820 176 L740 136 L680 162 L200 156 L110 110 L0 150 L-1300 150 L-1300 440 Z" fill="url(#far)"/>
+            <path d="M1140 440 L880 240 L780 260 L640 156 L540 176 L480 72 L430 0 L378 78 L320 156 L240 176 L140 240 L0 273 L-180 320 L-1300 330 L-1300 440 Z" fill="url(#peak)"/>
+            <path d="M430 0 L376 79 L400 73 L416 92 L432 78 L450 94 L466 71 L488 80 Z" fill="#efe6ff" opacity=".92"/>
+            <path d="M2700 440 L2700 280 L1440 280 L1270 240 L1120 280 L970 234 L840 286 L700 260 L580 289 L440 244 L300 283 L150 247 L0 286 L-1300 286 L-1300 440 Z" fill="#110a2e"/>
+            <path d="M2700 440 L2700 326 L1440 326 L1220 304 L1020 330 L800 311 L580 330 L360 306 L140 328 L0 315 L-1300 315 L-1300 440 Z" fill="#0a0620"/>
+          </g>
+          <circle class="summit" cx="430" cy="0" r="90" fill="url(#summit)"/>
+          <path d="M430 -22 l6 15 15 6 -15 6 -6 15 -6 -15 -15 -6 15 -6z" fill="#fff6da"/>
+        </svg>
         <p class="eyebrow" data-i18n="hero.eyebrow">✦ League of Legends · macOS &amp; Windows</p>
         <h1 data-i18n-html="hero.title">Read the draft like the <span class="glow">stars</span> do.</h1>
         <p class="lead" data-i18n="hero.lead">Your draft's real odds, the picks that fit, and what decided every game.</p>
@@ -99,8 +108,6 @@
           <div class="win-bar"><i></i><i></i><i></i><span>MeepLab.gg</span></div>
           <img data-shot="champselect" src="/shots/en/champselect.jpg?v=0.4.4" width="1500" height="949" alt="MeepLab.gg during a champ select">
         </figure>
-        <div class="float f-verdict" aria-hidden="true"><span class="dot"></span><b data-i18n="float.play">PLAY</b> 57%</div>
-        <div class="float f-swap" aria-hidden="true" data-i18n="float.swap">⇄ Lanes guessed: Draven bot</div>
       </div>
     </section>
 
@@ -233,6 +240,6 @@
     <p><a href="https://github.com/13rianVargas/MeepLab.gg/releases" data-i18n="footer.versions">All versions</a></p>
     <p class="legal" data-i18n="footer.legal">MeepLab.gg isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p>
   </footer>
-  <script src="/main.js?v=0.4.4"></script>
+  <script src="/main.js?v=0.4.4-2"></script>
 </body>
 </html>

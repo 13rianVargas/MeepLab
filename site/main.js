@@ -7,7 +7,6 @@ const I18N = {
     "hero.eyebrow": "✦ League of Legends · macOS & Windows",
     "hero.title": 'Read the draft like the <span class="glow">stars</span> do.',
     "hero.lead": "Your draft's real odds, the picks that fit, and what decided every game.",
-    "float.play": "PLAY", "float.swap": "⇄ Lanes guessed: Draven bot",
     "trust.free": "Free", "trust.local": "Runs on your computer", "trust.memory": "Never reads game memory", "trust.signed": "Signed auto-updates",
     "trust.count": "{n} downloads",
     "term.title": "No warnings: install from Terminal", "term.copy": "Copy", "term.copied": "Copied",
@@ -60,7 +59,6 @@ const I18N = {
     "hero.eyebrow": "✦ League of Legends · macOS y Windows",
     "hero.title": 'Lee el draft como lo leen las <span class="glow">estrellas</span>.',
     "hero.lead": "Las probabilidades reales de tu draft, los picks que encajan y qué decidió cada partida.",
-    "float.play": "JUEGA", "float.swap": "⇄ Líneas deducidas: Draven bot",
     "trust.free": "Gratis", "trust.local": "Funciona en tu computador", "trust.memory": "Nunca lee la memoria del juego", "trust.signed": "Actualizaciones firmadas",
     "trust.count": "{n} descargas",
     "term.title": "Sin avisos: instálala desde Terminal", "term.copy": "Copiar", "term.copied": "Copiado",
@@ -189,6 +187,25 @@ applyLang();
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let W = 0, H = 0, stars = [], groups = [], comets = [], motes = [], last = 0, nextComet = 1500;
   const rnd = (a, b) => a + Math.random() * (b - a);
+  const sprite = (inner, outer) => {
+    const c = document.createElement("canvas"), g = c.getContext("2d");
+    c.width = c.height = 64;
+    const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    grad.addColorStop(0, "rgba(255,246,218,1)"); grad.addColorStop(0.22, inner); grad.addColorStop(1, outer);
+    g.fillStyle = grad; g.fillRect(0, 0, 64, 64);
+    return c;
+  };
+  const glowGold = sprite("rgba(255,217,138,.55)", "rgba(255,184,77,0)"), glowLilac = sprite("rgba(205,184,255,.5)", "rgba(180,140,255,0)");
+  const mouse = { x: 0, y: 0, on: false };
+  addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") Object.assign(mouse, { x: e.clientX, y: e.clientY, on: true }); }, { passive: true });
+  document.addEventListener("pointerleave", () => (mouse.on = false));
+  const summit = document.querySelector(".targon .summit");
+  // Where the summit is on screen, or null when the hero has scrolled away.
+  const summitAt = () => {
+    if (!summit) return null;
+    const b = summit.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
+    return y > -200 && y < H + 260 ? { x, y } : null;
+  };
 
   function resize() {
     const dpr = Math.min(devicePixelRatio || 1, 2);
@@ -277,15 +294,34 @@ applyLang();
         ctx.beginPath(); ctx.arc(c.x, c.y, 2.2, 0, 6.3); ctx.fill();
       }
 
-      // Starlight motes drift up from the summit while the hero is on screen.
-      if (scrollY < H && motes.length < 70 && Math.random() < 0.5)
-        motes.push({ x: W / 2 + rnd(-W * 0.18, W * 0.18), y: H + rnd(0, 30) - scrollY * 0.2, vy: rnd(0.02, 0.06), vx: rnd(-0.01, 0.01), r: rnd(0.6, 2), life: 0, max: rnd(5000, 9000) });
-      motes = motes.filter((m) => m.life < m.max);
+      // Starlight rises from Targon's summit (and a little from the whole horizon) while the hero is on screen.
+      // Each mote glows, sways, and leans gently toward the mouse when it passes close by.
+      const top = summitAt();
+      if (top && motes.length < 90 && Math.random() < 0.55) {
+        const fromSummit = Math.random() < 0.7;
+        motes.push({
+          x: fromSummit ? top.x + rnd(-70, 70) : rnd(0, W), y: fromSummit ? top.y + rnd(-10, 30) : H + rnd(0, 30),
+          vy: rnd(0.025, 0.07), vx: rnd(-0.012, 0.012), r: rnd(1.1, 3.4), life: 0, max: rnd(6000, 11000), gold: Math.random() < 0.75,
+        });
+      }
+      motes = motes.filter((m) => m.life < m.max && m.y > -40);
       for (const m of motes) {
-        m.life += dt; m.y -= m.vy * dt; m.x += m.vx * dt + Math.sin((m.life + m.x) / 600) * 0.15;
-        const a = Math.sin((m.life / m.max) * Math.PI) * 0.8;
-        ctx.fillStyle = `rgba(255,226,150,${a})`;
-        ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, 6.3); ctx.fill();
+        m.life += dt;
+        if (mouse.on) {
+          const dx = mouse.x - m.x, dy = mouse.y - m.y, d = Math.hypot(dx, dy);
+          if (d < 320 && d > 1) {
+            const pull = (1 - d / 320) * 0.00011 * dt;
+            m.vx += (dx / d) * pull; m.vy -= (dy / d) * pull * 0.5;
+          }
+        }
+        m.vx *= 0.985; m.vy += (0.045 - m.vy) * 0.004;
+        m.y -= m.vy * dt; m.x += m.vx * dt + Math.sin((m.life + m.x) / 600) * 0.15;
+        const a = Math.sin((m.life / m.max) * Math.PI) * 0.9, size = m.r * 7;
+        ctx.globalAlpha = a * 0.75;
+        ctx.drawImage(m.gold ? glowGold : glowLilac, m.x - size / 2, m.y - size / 2, size, size);
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = `rgba(255,246,218,${a})`;
+        ctx.beginPath(); ctx.arc(m.x, m.y, m.r * 0.55, 0, 6.3); ctx.fill();
       }
       requestAnimationFrame(draw);
     }
