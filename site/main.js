@@ -1,4 +1,4 @@
-// MeepLab.gg landing: language (English / Spanish), screenshots in that language, the theme picker, the night sky over
+// MeepLab landing: language (English / Spanish), screenshots in that language, the theme picker, the night sky over
 // Targon, and the download button.
 
 const I18N = {
@@ -10,8 +10,8 @@ const I18N = {
     "trust.free": "Free", "trust.local": "Runs on your computer", "trust.memory": "Never reads game memory", "trust.signed": "Signed auto-updates",
     "trust.count": "{n} downloads",
     "term.title": "No warnings: install from Terminal", "term.copy": "Copy", "term.copied": "Copied",
-    "term.help": "Open Terminal, paste and press Return. It puts MeepLab.gg in Applications and opens it.",
-    "s1.t": "Open League", "s1.d": "MeepLab.gg connects by itself",
+    "term.help": "Open Terminal, paste and press Return. It puts MeepLab in Applications and opens it.",
+    "s1.t": "Open League", "s1.d": "MeepLab connects by itself",
     "s2.t": "Draft with the odds", "s2.d": "Picks, bans and a plan",
     "s3.t": "Learn from each game", "s3.d": "What decided it, and your LP",
     "ft1.k": "Champ select", "ft1.t": "The best picks for this exact draft", "ft1.d": "Scored overall and in lane, your own pool first.",
@@ -27,7 +27,7 @@ const I18N = {
     "ft6.c1": "English and Spanish", "ft6.c2": "Text size up to 175%",
     "th.title": "Four skies over Targon", "th.lead": "Pick your theme, light or dark.",
     "th.lavender": "Moonflower", "th.hydrangea": "Scryer's Bloom", "th.eucalyptus": "Honeyfruit", "th.cherry": "Spirit Blossom",
-    "th.dark": "Dark", "th.light": "Light", "th.alt": "MeepLab.gg in the {t} theme, {m}",
+    "th.dark": "Dark", "th.light": "Light", "th.alt": "MeepLab in the {t} theme, {m}",
     "new.title": "What's new in {v}", "new.all": "Every version and its notes",
     "faq.title": "Questions from the summit",
     "q1": "Is it allowed?", "a1": "It only reads what League already shows you, through Riot's local interfaces. No game memory, no enemy timers, no advice mid-game.",
@@ -37,22 +37,22 @@ const I18N = {
     "q5": "Windows says it protected my PC", "a5": "That's SmartScreen: More info → Run anyway. It's one portable file.",
     "final.title": "Ready when the stars align.", "final.free": "Free",
     "inst.title": "Your download has started", "inst.retry": "Didn't start?", "inst.again": "Download again",
-    "inst.mac1": "Open MeepLab.gg-macOS.dmg from your Downloads.", "inst.mac2": "Drag MeepLab.gg into Applications.",
+    "inst.mac1": "Open MeepLab.dmg from your Downloads.", "inst.mac2": "Drag MeepLab into Applications.",
     "inst.mac3": "Open it. If macOS can't check it: System Settings → Privacy & Security → Open Anyway.",
-    "inst.mac4": "Open League: MeepLab.gg connects by itself and updates on its own.",
-    "inst.win1": "Open MeepLab.gg-Windows.exe from your Downloads (move it anywhere first).",
+    "inst.mac4": "Open League: MeepLab connects by itself and updates on its own.",
+    "inst.win1": "Open MeepLab.exe from your Downloads (move it anywhere first).",
     "inst.win2": "If \"Windows protected your PC\" appears: More info → Run anyway.",
-    "inst.win3": "Open League: MeepLab.gg connects by itself and updates on its own.",
+    "inst.win3": "Open League: MeepLab connects by itself and updates on its own.",
     "footer.versions": "All versions",
-    "footer.legal": "MeepLab.gg isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.",
-    "dl.generic": "Download MeepLab.gg", "dl.for": "Download for {os}", "dl.free": "Free · macOS and Windows",
-    "dl.anyOs": "For macOS and Windows computers", "dl.otherNote": "MeepLab.gg runs on a Mac or a Windows PC, next to the League client.",
+    "footer.legal": "MeepLab isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.",
+    "dl.generic": "Download MeepLab", "dl.for": "Download for {os}", "dl.free": "Free · macOS and Windows",
+    "dl.anyOs": "For macOS and Windows computers", "dl.otherNote": "MeepLab runs on a Mac or a Windows PC, next to the League client.",
     "dl.soon": "{os} version coming soon", "dl.follow": "Follow the releases", "dl.all": "All versions",
     "dl.macReq": "macOS 15+", "dl.winReq": "Windows 10 and 11",
     "dl.macDmg": "Drag it to Applications. First time: System Settings → Privacy & Security → Open Anyway.",
     "dl.macZip": "Unzip it, move it to Applications. First time: System Settings → Privacy & Security → Open Anyway.",
     "dl.win": "One portable file. If SmartScreen appears: More info → Run anyway.",
-    "alt.champselect": "MeepLab.gg during a champ select", "zoom.hint": "Drag to look around",
+    "alt.champselect": "MeepLab during a champ select", "zoom.hint": "Drag to look around",
   },
   es: {
     "nav.features": "Funciones", "nav.themes": "Temas", "nav.faq": "Preguntas", "nav.download": "Descargar",
@@ -62,8 +62,8 @@ const I18N = {
     "trust.free": "Gratis", "trust.local": "Funciona en tu computador", "trust.memory": "Nunca lee la memoria del juego", "trust.signed": "Actualizaciones firmadas",
     "trust.count": "{n} descargas",
     "term.title": "Sin avisos: instálala desde Terminal", "term.copy": "Copiar", "term.copied": "Copiado",
-    "term.help": "Abre Terminal, pega y pulsa Enter. Deja MeepLab.gg en Aplicaciones y la abre.",
-    "s1.t": "Abre League", "s1.d": "MeepLab.gg se conecta sola",
+    "term.help": "Abre Terminal, pega y pulsa Enter. Deja MeepLab en Aplicaciones y la abre.",
+    "s1.t": "Abre League", "s1.d": "MeepLab se conecta sola",
     "s2.t": "Draftea con las probabilidades", "s2.d": "Picks, bans y un plan",
     "s3.t": "Aprende de cada partida", "s3.d": "Qué la decidió, y tus LP",
     "ft1.k": "Selección de campeones", "ft1.t": "Los mejores picks para este draft", "ft1.d": "Puntuados en general y en línea, primero tu pool.",
@@ -79,7 +79,7 @@ const I18N = {
     "ft6.c1": "Inglés y español", "ft6.c2": "Texto hasta 175%",
     "th.title": "Cuatro cielos sobre Targon", "th.lead": "Elige tu tema, claro u oscuro.",
     "th.lavender": "Flor Lunar", "th.hydrangea": "Flor del Vidente", "th.eucalyptus": "Fruta de Miel", "th.cherry": "Flor Espiritual",
-    "th.dark": "Oscuro", "th.light": "Claro", "th.alt": "MeepLab.gg con el tema {t}, {m}",
+    "th.dark": "Oscuro", "th.light": "Claro", "th.alt": "MeepLab con el tema {t}, {m}",
     "new.title": "Novedades de la {v}", "new.all": "Todas las versiones y sus notas",
     "faq.title": "Preguntas desde la cima",
     "q1": "¿Está permitido?", "a1": "Solo lee lo que League ya te muestra, por las interfaces locales de Riot. Sin memoria del juego, sin tiempos rivales, sin consejos en partida.",
@@ -89,22 +89,22 @@ const I18N = {
     "q5": "Windows dice que protegió mi PC", "a5": "Es SmartScreen: Más información → Ejecutar de todas formas. Es un solo archivo portable.",
     "final.title": "Lista cuando se alineen las estrellas.", "final.free": "Gratis",
     "inst.title": "Tu descarga empezó", "inst.retry": "¿No empezó?", "inst.again": "Descargar de nuevo",
-    "inst.mac1": "Abre MeepLab.gg-macOS.dmg desde Descargas.", "inst.mac2": "Arrastra MeepLab.gg a Aplicaciones.",
+    "inst.mac1": "Abre MeepLab.dmg desde Descargas.", "inst.mac2": "Arrastra MeepLab a Aplicaciones.",
     "inst.mac3": "Ábrela. Si macOS no puede verificarla: Ajustes del Sistema → Privacidad y seguridad → Abrir igualmente.",
-    "inst.mac4": "Abre League: MeepLab.gg se conecta y se actualiza sola.",
-    "inst.win1": "Abre MeepLab.gg-Windows.exe desde Descargas (muévelo antes a donde quieras).",
+    "inst.mac4": "Abre League: MeepLab se conecta y se actualiza sola.",
+    "inst.win1": "Abre MeepLab.exe desde Descargas (muévelo antes a donde quieras).",
     "inst.win2": "Si aparece \"Windows protegió su PC\": Más información → Ejecutar de todas formas.",
-    "inst.win3": "Abre League: MeepLab.gg se conecta y se actualiza sola.",
+    "inst.win3": "Abre League: MeepLab se conecta y se actualiza sola.",
     "footer.versions": "Todas las versiones",
-    "footer.legal": "MeepLab.gg no está respaldado por Riot Games y no refleja las opiniones de Riot Games ni de nadie oficialmente involucrado en producir o administrar las propiedades de Riot Games. Riot Games y todas las propiedades asociadas son marcas comerciales o marcas registradas de Riot Games, Inc.",
-    "dl.generic": "Descargar MeepLab.gg", "dl.for": "Descargar para {os}", "dl.free": "Gratis · macOS y Windows",
-    "dl.anyOs": "Para computadores con macOS y Windows", "dl.otherNote": "MeepLab.gg funciona en un Mac o un PC con Windows, junto al cliente de League.",
+    "footer.legal": "MeepLab no está respaldado por Riot Games y no refleja las opiniones de Riot Games ni de nadie oficialmente involucrado en producir o administrar las propiedades de Riot Games. Riot Games y todas las propiedades asociadas son marcas comerciales o marcas registradas de Riot Games, Inc.",
+    "dl.generic": "Descargar MeepLab", "dl.for": "Descargar para {os}", "dl.free": "Gratis · macOS y Windows",
+    "dl.anyOs": "Para computadores con macOS y Windows", "dl.otherNote": "MeepLab funciona en un Mac o un PC con Windows, junto al cliente de League.",
     "dl.soon": "Versión para {os} muy pronto", "dl.follow": "Sigue las versiones", "dl.all": "Todas las versiones",
     "dl.macReq": "macOS 15+", "dl.winReq": "Windows 10 y 11",
     "dl.macDmg": "Arrástrala a Aplicaciones. La primera vez: Ajustes del Sistema → Privacidad y seguridad → Abrir igualmente.",
     "dl.macZip": "Descomprímela y muévela a Aplicaciones. La primera vez: Ajustes del Sistema → Privacidad y seguridad → Abrir igualmente.",
     "dl.win": "Un solo archivo portable. Si aparece SmartScreen: Más información → Ejecutar de todas formas.",
-    "alt.champselect": "MeepLab.gg durante una selección de campeones", "zoom.hint": "Arrastra para recorrerla",
+    "alt.champselect": "MeepLab durante una selección de campeones", "zoom.hint": "Arrastra para recorrerla",
   },
 };
 
@@ -334,24 +334,25 @@ applyLang();
 // Download button: the latest stable release for the visitor's system (the .dmg on macOS, the .exe on Windows).
 // Betas are never offered here: testers get them through "Get beta versions" in the app.
 (async () => {
-  const REPO = "13rianVargas/MeepLab.gg";
+  const REPO = "13rianVargas/MeepLab";
   const page = `https://github.com/${REPO}/releases`;
   const ua = navigator.userAgent;
   const os = /Mac/i.test(navigator.platform) || /Mac OS X/.test(ua) ? "mac" : /Win/i.test(navigator.platform) || /Windows/.test(ua) ? "windows" : "other";
   const $ = (id) => document.getElementById(id);
   const names = { mac: "macOS", windows: "Windows" };
 
+  // MeepLab.dmg / MeepLab.exe since 0.4.5; the older names, in case the latest release is ever an older one.
   const pick = (assets, kind) =>
     kind === "mac"
-      ? assets.find((a) => a.name === "MeepLab.gg-macOS.dmg") || assets.find((a) => /macOS\.dmg$/i.test(a.name)) ||
-        assets.find((a) => a.name === "MeepLab.gg-macOS.zip") || assets.find((a) => /macOS\.zip$/i.test(a.name))
-      : assets.find((a) => a.name === "MeepLab.gg-Windows.exe") || assets.find((a) => /\.exe$/i.test(a.name));
+      ? assets.find((a) => a.name === "MeepLab.dmg") || assets.find((a) => /\.dmg$/i.test(a.name)) ||
+        assets.find((a) => a.name === "MeepLab.zip") || assets.find((a) => /macOS\.zip$|^MeepLab\.zip$/i.test(a.name))
+      : assets.find((a) => a.name === "MeepLab.exe") || assets.find((a) => /\.exe$/i.test(a.name));
 
   let latest = null, downloads = 0;
   try {
     const r = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100`);
     const list = r.ok ? await r.json() : [];
-    // Only the app files count (not the update feeds); "MeepLab.gg-macOS.zip" also counts the apps' own updates.
+    // Only the app files count (not the update feeds); "MeepLab.zip" also counts the Mac app's own updates.
     for (const rel of list)
       for (const a of rel.assets || [])
         if (/\.(dmg|zip|exe)$/i.test(a.name)) downloads += a.download_count;
