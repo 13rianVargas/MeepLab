@@ -30,7 +30,7 @@ h1, h2, h3, p { overflow-wrap: break-word; }
 /* The mountain is wider than a phone: clip it sideways so the page never scrolls left and right. */
 main { overflow-x: clip; }
 
-#sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -2; }
+#sky { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -2; }
 .aurora {
   position: fixed; inset: -20% -10% auto -10%; height: 75vh; z-index: -1; pointer-events: none;
   background: radial-gradient(40% 50% at 30% 40%, rgba(180, 140, 255, .22), transparent 70%),

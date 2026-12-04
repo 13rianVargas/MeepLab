@@ -14,7 +14,10 @@ curl -fL --progress-bar "$URL" -o "$TMP/MeepLab.zip"
 ditto -x -k "$TMP/MeepLab.zip" "$TMP"
 [[ -d "$TMP/MeepLab.app" ]] || { echo "The download didn't contain the app. Try again, or download it from https://meeplab-gg.vercel.app"; exit 1; }
 # Replaces an older copy (quits it first); your games and settings live elsewhere and stay.
-osascript -e 'tell application id "gg.draft.app" to quit' >/dev/null 2>&1 || true
+# (gg.meeplab.app since 0.4.6, gg.draft.app before.)
+for id in gg.meeplab.app gg.draft.app; do
+  osascript -e "if application id \"$id\" is running then tell application id \"$id\" to quit" >/dev/null 2>&1 || true
+done
 sleep 1
 rm -rf "$DEST"
 ditto "$TMP/MeepLab.app" "$DEST"

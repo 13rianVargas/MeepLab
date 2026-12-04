@@ -8,7 +8,6 @@ const I18N = {
     "hero.title": 'Read the draft like the <span class="glow">stars</span> do.',
     "hero.lead": "Your draft's real odds, the picks that fit, and what decided every game.",
     "trust.free": "Free", "trust.local": "Runs on your computer", "trust.memory": "Never reads game memory", "trust.signed": "Signed auto-updates",
-    "trust.count": "{n} downloads",
     "term.title": "No warnings: install from Terminal", "term.copy": "Copy", "term.copied": "Copied",
     "term.help": "Open Terminal, paste and press Return. It puts MeepLab in Applications and opens it.",
     "s1.t": "Open League", "s1.d": "MeepLab connects by itself",
@@ -60,7 +59,6 @@ const I18N = {
     "hero.title": 'Lee el draft como lo leen las <span class="glow">estrellas</span>.',
     "hero.lead": "Las probabilidades reales de tu draft, los picks que encajan y qué decidió cada partida.",
     "trust.free": "Gratis", "trust.local": "Funciona en tu computador", "trust.memory": "Nunca lee la memoria del juego", "trust.signed": "Actualizaciones firmadas",
-    "trust.count": "{n} descargas",
     "term.title": "Sin avisos: instálala desde Terminal", "term.copy": "Copiar", "term.copied": "Copiado",
     "term.help": "Abre Terminal, pega y pulsa Enter. Deja MeepLab en Aplicaciones y la abre.",
     "s1.t": "Abre League", "s1.d": "MeepLab se conecta sola",
@@ -119,7 +117,7 @@ function applyLang() {
   document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
   // Screenshots of the app in the page's language.
   document.querySelectorAll("img[data-shot]").forEach((img) => {
-    const src = `/shots/${lang}/${img.dataset.shot}.jpg?v=0.4.4`;
+    const src = `/shots/${lang}/${img.dataset.shot}.jpg?v=0.4.6`;
     if (!img.src.endsWith(src)) img.src = src;
     if (I18N.en["alt." + img.dataset.shot]) img.alt = t("alt." + img.dataset.shot);
   });
@@ -141,10 +139,10 @@ document.querySelectorAll(".lang button").forEach((b) =>
   let theme = "lavender", mode = "dark";
   const show = () => {
     img.style.opacity = ".35";
-    const want = `/shots/themes/${theme}-${mode}.jpg?v=0.4.4`;
+    const want = `/shots/themes/${theme}-${mode}.jpg?v=0.4.6`;
     const next = new Image();
     // Only the last choice is shown, even when an earlier picture finishes loading after it.
-    next.onload = () => { if (want === `/shots/themes/${theme}-${mode}.jpg?v=0.4.4`) { img.src = want; img.style.opacity = "1"; } };
+    next.onload = () => { if (want === `/shots/themes/${theme}-${mode}.jpg?v=0.4.6`) { img.src = want; img.style.opacity = "1"; } };
     next.src = want;
     img.alt = t("th.alt", { t: t("th." + theme), m: t("th." + mode).toLowerCase() });
     document.querySelectorAll("[data-theme]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.theme === theme)));
@@ -153,7 +151,7 @@ document.querySelectorAll(".lang button").forEach((b) =>
   document.querySelectorAll("[data-theme]").forEach((b) => b.addEventListener("click", () => { theme = b.dataset.theme; show(); }));
   document.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => { mode = b.dataset.mode; show(); }));
   // Load the other themes once the page is idle, so switching is instant.
-  addEventListener("load", () => setTimeout(() => themes.forEach((th) => modes.forEach((m) => { new Image().src = `/shots/themes/${th}-${m}.jpg?v=0.4.4`; })), 1500));
+  addEventListener("load", () => setTimeout(() => themes.forEach((th) => modes.forEach((m) => { new Image().src = `/shots/themes/${th}-${m}.jpg?v=0.4.6`; })), 1500));
   onLang.push(() => (img.alt = t("th.alt", { t: t("th." + theme), m: t("th." + mode).toLowerCase() })));
   show();
 })();
@@ -207,9 +205,14 @@ applyLang();
     return y > -200 && y < H + 260 ? { x, y } : null;
   };
 
+  // On phones the address bar shows and hides while scrolling, which changes the window's height.
+  // The canvas is as tall as the largest viewport (100lvh), and the stars are only laid out again when
+  // the width changes (a rotation, a resized window), so scrolling never reshuffles them.
   function resize() {
     const dpr = Math.min(devicePixelRatio || 1, 2);
-    W = innerWidth; H = innerHeight;
+    const w = innerWidth, h = Math.max(innerHeight, canvas.clientHeight || 0);
+    if (w === W && h <= H) return;
+    W = w; H = h;
     canvas.width = W * dpr; canvas.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     stars = Array.from({ length: Math.round((W * H) / 3600) }, () => ({
@@ -231,6 +234,7 @@ applyLang();
         }
         groups.push({ pts, p: rnd(0, 6.3), s: rnd(0.15, 0.35) });
       }
+    if (reduce) requestAnimationFrame(draw);
   }
 
   function comet() {
@@ -348,14 +352,11 @@ applyLang();
         assets.find((a) => a.name === "MeepLab.zip") || assets.find((a) => /macOS\.zip$|^MeepLab\.zip$/i.test(a.name))
       : assets.find((a) => a.name === "MeepLab.exe") || assets.find((a) => /\.exe$/i.test(a.name));
 
-  let latest = null, downloads = 0;
+  // No download counter: GitHub counts every fetch of a file (the apps' own updates, tests), not people.
+  let latest = null;
   try {
-    const r = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100`);
+    const r = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=20`);
     const list = r.ok ? await r.json() : [];
-    // Only the app files count (not the update feeds); "MeepLab.zip" also counts the Mac app's own updates.
-    for (const rel of list)
-      for (const a of rel.assets || [])
-        if (/\.(dmg|zip|exe)$/i.test(a.name)) downloads += a.download_count;
     latest = list.find((x) => !x.draft && !x.prerelease && /^v\d/.test(x.tag_name)) || null;
   } catch (e) {}
   const mb = (bytes) => (bytes / 1048576).toFixed(1) + " MB";
@@ -393,9 +394,6 @@ applyLang();
     }
     other.textContent = theirs ? t("dl.for", { os: names[theirsKind] }) : t("dl.all");
     other.href = theirs ? theirs.url : page;
-    const count = $("dl-count");
-    count.hidden = downloads < 50;
-    count.textContent = t("trust.count", { n: downloads.toLocaleString(lang) });
     renderNotes();
   }
 
