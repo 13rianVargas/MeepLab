@@ -37,9 +37,15 @@ const I18N = {
     "q5": "Where do I get it on Windows?", "a5": "From the Microsoft Store: it installs and updates there, and Windows trusts it (no SmartScreen warning).",
     "final.title": "Ready when the stars align.", "final.free": "Free",
     "inst.title": "Your download has started", "inst.retry": "Didn't start?", "inst.again": "Download again",
-    "inst.mac1": "Open MeepLab.dmg from your Downloads.", "inst.mac2": "Drag MeepLab into Applications.",
-    "inst.mac3": "Open it. If macOS can't check it: System Settings → Privacy & Security → Open Anyway.",
-    "inst.mac4": "Open League: MeepLab connects by itself and updates on its own.",
+    "inst.mac1": "Open MeepLab.dmg from your Downloads and drag MeepLab into Applications.",
+    "inst.mac2": "Open MeepLab. macOS says it can't check it: click <b>Done</b> (not Move to Trash).",
+    "inst.mac3": "Open <b>System Settings → Privacy &amp; Security</b>, scroll down to “MeepLab was blocked” and click <b>Open Anyway</b>.",
+    "inst.mac4": "Confirm with your password or Touch ID, then <b>Open</b>. Only the first time: after that it opens like any app.",
+    "inst.mac5": "Open League: MeepLab connects by itself and updates on its own.",
+    "inst.macWarnTitle": "Heads up: macOS will warn you the first time",
+    "inst.macWarn": "Apple only stops warning about apps whose developer pays for the Apple Developer Program (99 USD a year). MeepLab is a free project made by one person, and that subscription isn't paid yet, so macOS can't check who made it and blocks it the first time. Nothing is wrong with the app: macOS shows the same warning for any app outside that program.",
+    "inst.macSorry": "Sorry for the extra steps. When MeepLab can pay for the program, this warning goes away.",
+    "inst.macTerm": "Rather skip all this? The Terminal command under the download button installs it with no warning.",
     "inst.win1": "Open MeepLab.exe from your Downloads (move it anywhere first).",
     "inst.win2": "If \"Windows protected your PC\" appears: More info → Run anyway.",
     "inst.win3": "Open League: MeepLab connects by itself and updates on its own.",
@@ -49,8 +55,6 @@ const I18N = {
     "dl.anyOs": "For macOS and Windows computers", "dl.otherNote": "MeepLab runs on a Mac or a Windows PC, next to the League client.",
     "dl.soon": "{os} version coming soon", "dl.follow": "Follow the releases", "dl.all": "All versions",
     "dl.macReq": "macOS 15+", "dl.winReq": "Windows 10 and 11",
-    "dl.macDmg": "Drag it to Applications. First time: System Settings → Privacy & Security → Open Anyway.",
-    "dl.macZip": "Unzip it, move it to Applications. First time: System Settings → Privacy & Security → Open Anyway.",
     "dl.win": "One portable file. If SmartScreen appears: More info → Run anyway.",
     "dl.store": "Get it from Microsoft Store", "dl.storeSub": "Windows 10 and 11 · installs and updates through the Store",
     "dl.storeNote": "Free. The Store installs it and keeps it up to date.",
@@ -92,9 +96,15 @@ const I18N = {
     "q5": "¿Dónde la consigo en Windows?", "a5": "En Microsoft Store: se instala y se actualiza ahí, y Windows confía en ella (sin aviso de SmartScreen).",
     "final.title": "Lista cuando se alineen las estrellas.", "final.free": "Gratis",
     "inst.title": "Tu descarga empezó", "inst.retry": "¿No empezó?", "inst.again": "Descargar de nuevo",
-    "inst.mac1": "Abre MeepLab.dmg desde Descargas.", "inst.mac2": "Arrastra MeepLab a Aplicaciones.",
-    "inst.mac3": "Ábrela. Si macOS no puede verificarla: Ajustes del Sistema → Privacidad y seguridad → Abrir igualmente.",
-    "inst.mac4": "Abre League: MeepLab se conecta y se actualiza sola.",
+    "inst.mac1": "Abre MeepLab.dmg desde Descargas y arrastra MeepLab a Aplicaciones.",
+    "inst.mac2": "Abre MeepLab. macOS dirá que no puede verificarla: cierra ese aviso (no elijas <b>Trasladar a la Papelera</b>).",
+    "inst.mac3": "Abre <b>Ajustes del Sistema → Privacidad y seguridad</b>, baja hasta “Se bloqueó MeepLab” y haz clic en <b>Abrir igualmente</b>.",
+    "inst.mac4": "Confirma con tu contraseña o Touch ID y luego <b>Abrir</b>. Solo la primera vez: después se abre como cualquier app.",
+    "inst.mac5": "Abre League: MeepLab se conecta y se actualiza sola.",
+    "inst.macWarnTitle": "Ojo: macOS te avisará la primera vez",
+    "inst.macWarn": "Apple solo deja de avisar con las apps cuyo desarrollador paga el Apple Developer Program (99 USD al año). MeepLab es un proyecto gratis hecho por una persona, y esa suscripción aún no está pagada, así que macOS no puede comprobar quién la hizo y la bloquea la primera vez. A la app no le pasa nada: macOS muestra el mismo aviso con cualquier app fuera de ese programa.",
+    "inst.macSorry": "Perdón por los pasos de más. Cuando MeepLab pueda pagar el programa, este aviso desaparecerá.",
+    "inst.macTerm": "¿Prefieres saltarte todo esto? El comando de Terminal bajo el botón de descarga la instala sin ningún aviso.",
     "inst.win1": "Abre MeepLab.exe desde Descargas (muévelo antes a donde quieras).",
     "inst.win2": "Si aparece \"Windows protegió su PC\": Más información → Ejecutar de todas formas.",
     "inst.win3": "Abre League: MeepLab se conecta y se actualiza sola.",
@@ -104,8 +114,6 @@ const I18N = {
     "dl.anyOs": "Para computadores con macOS y Windows", "dl.otherNote": "MeepLab funciona en un Mac o un PC con Windows, junto al cliente de League.",
     "dl.soon": "Versión para {os} muy pronto", "dl.follow": "Sigue las versiones", "dl.all": "Todas las versiones",
     "dl.macReq": "macOS 15+", "dl.winReq": "Windows 10 y 11",
-    "dl.macDmg": "Arrástrala a Aplicaciones. La primera vez: Ajustes del Sistema → Privacidad y seguridad → Abrir igualmente.",
-    "dl.macZip": "Descomprímela y muévela a Aplicaciones. La primera vez: Ajustes del Sistema → Privacidad y seguridad → Abrir igualmente.",
     "dl.win": "Un solo archivo portable. Si aparece SmartScreen: Más información → Ejecutar de todas formas.",
     "dl.store": "Consíguela en Microsoft Store", "dl.storeSub": "Windows 10 y 11 · se instala y se actualiza desde la Store",
     "dl.storeNote": "Gratis. La Store la instala y la mantiene al día.",
@@ -125,7 +133,7 @@ function applyLang() {
   document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
   // Screenshots of the app in the page's language.
   document.querySelectorAll("img[data-shot]").forEach((img) => {
-    const src = `/shots/${lang}/${img.dataset.shot}.jpg?v=0.4.6`;
+    const src = `/shots/${lang}/${img.dataset.shot}.jpg?v=0.4.9`;
     if (!img.src.endsWith(src)) img.src = src;
     if (I18N.en["alt." + img.dataset.shot]) img.alt = t("alt." + img.dataset.shot);
   });
@@ -147,10 +155,10 @@ document.querySelectorAll(".lang button").forEach((b) =>
   let theme = "lavender", mode = "dark";
   const show = () => {
     img.style.opacity = ".35";
-    const want = `/shots/themes/${theme}-${mode}.jpg?v=0.4.6`;
+    const want = `/shots/themes/${theme}-${mode}.jpg?v=0.4.9`;
     const next = new Image();
     // Only the last choice is shown, even when an earlier picture finishes loading after it.
-    next.onload = () => { if (want === `/shots/themes/${theme}-${mode}.jpg?v=0.4.6`) { img.src = want; img.style.opacity = "1"; } };
+    next.onload = () => { if (want === `/shots/themes/${theme}-${mode}.jpg?v=0.4.9`) { img.src = want; img.style.opacity = "1"; } };
     next.src = want;
     img.alt = t("th.alt", { t: t("th." + theme), m: t("th." + mode).toLowerCase() });
     document.querySelectorAll("[data-theme]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.theme === theme)));
@@ -159,7 +167,7 @@ document.querySelectorAll(".lang button").forEach((b) =>
   document.querySelectorAll("[data-theme]").forEach((b) => b.addEventListener("click", () => { theme = b.dataset.theme; show(); }));
   document.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => { mode = b.dataset.mode; show(); }));
   // Load the other themes once the page is idle, so switching is instant.
-  addEventListener("load", () => setTimeout(() => themes.forEach((th) => modes.forEach((m) => { new Image().src = `/shots/themes/${th}-${m}.jpg?v=0.4.6`; })), 1500));
+  addEventListener("load", () => setTimeout(() => themes.forEach((th) => modes.forEach((m) => { new Image().src = `/shots/themes/${th}-${m}.jpg?v=0.4.9`; })), 1500));
   onLang.push(() => (img.alt = t("th.alt", { t: t("th." + theme), m: t("th." + mode).toLowerCase() })));
   show();
 })();
@@ -412,7 +420,7 @@ applyLang();
       $("dl-label").textContent = $("dl-final-label").textContent = t("dl.for", { os: names[os] });
       $("dl-sub").textContent = `${mine.version} · ${mb(mine.size)} · ${t(os === "mac" ? "dl.macReq" : "dl.winReq")}`;
       main.href = finalBtn.href = mine.url;
-      note.textContent = os === "mac" ? t(mine.url.endsWith(".dmg") ? "dl.macDmg" : "dl.macZip") : t("dl.win");
+      note.textContent = os === "mac" ? "" : t("dl.win");
     } else {
       $("dl-label").textContent = $("dl-final-label").textContent = t("dl.soon", { os: names[os] });
       $("dl-sub").textContent = t("dl.follow");
@@ -456,8 +464,13 @@ applyLang();
   // After a click on a download button: how to install it, like a "thanks for downloading" page.
   const dialog = $("install");
   function guide(kind, url) {
-    const steps = kind === "mac" ? ["inst.mac1", "inst.mac2", "inst.mac3", "inst.mac4"] : ["inst.win1", "inst.win2", "inst.win3"];
+    const steps = kind === "mac" ? ["inst.mac1", "inst.mac2", "inst.mac3", "inst.mac4", "inst.mac5"] : ["inst.win1", "inst.win2", "inst.win3"];
     $("inst-steps").innerHTML = steps.map((k) => `<li>${t(k)}</li>`).join("");
+    // macOS: a big red notice first. MeepLab isn't notarized (no Apple Developer Program), so say why the warning
+    // comes, say sorry, and walk through Open Anyway.
+    dialog.classList.toggle("mac", kind === "mac");
+    $("inst-warn").hidden = kind !== "mac";
+    $("inst-term").hidden = kind !== "mac";
     $("inst-link").href = url;
     if (typeof dialog.showModal === "function") setTimeout(() => dialog.showModal(), 400);
   }
@@ -483,3 +496,42 @@ document.getElementById("term-copy").addEventListener("click", async (e) => {
     setTimeout(() => (b.textContent = t("term.copy")), 1600);
   } catch (err) {}
 });
+
+// Meeps: every meep on the page wanders on its own random path and shows its arms at random moments. The SVG is put
+// inline (an <img> can't be animated from here), with its own gradient ids so a hidden copy can't take the others' color.
+(async () => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let src;
+  try { src = await (await fetch("/meep.svg")).text(); } catch (e) { return; }
+  const rand = (a, b) => a + Math.random() * (b - a);
+  document.querySelectorAll("img.meep").forEach((img, i) => {
+    const box = document.createElement("div");
+    box.innerHTML = src.replace(/id="(mb|mshine)"/g, `id="$1${i}"`).replace(/url\(#(mb|mshine)\)/g, `url(#$1${i})`);
+    const svg = box.querySelector("svg");
+    svg.setAttribute("class", img.className);
+    svg.setAttribute("aria-hidden", "true");
+    img.replaceWith(svg);
+    // Wander: a new spot near home every few seconds, never far (about half its size).
+    const reach = Math.min(42, Math.max(10, (svg.getBoundingClientRect().width || 40) * 0.55));
+    const wander = () => {
+      const d = rand(2.4, 6);
+      svg.style.transition = `translate ${d}s ease-in-out, rotate ${d}s ease-in-out`;
+      svg.style.translate = `${rand(-reach, reach).toFixed(1)}px ${rand(-reach * 0.6, reach * 0.6).toFixed(1)}px`;
+      svg.style.rotate = `${rand(-9, 9).toFixed(1)}deg`;
+      setTimeout(wander, d * 1000 + rand(0, 1800));
+    };
+    setTimeout(wander, rand(0, 2000));
+    // Arms: each one pops out at a random moment, stays a little, and hides again.
+    svg.querySelectorAll(".arm").forEach((arm) => {
+      arm.style.animation = "none";
+      arm.style.transition = "opacity .35s ease, scale .35s ease";
+      arm.style.opacity = "0";
+      arm.style.scale = ".2";
+      const show = () => {
+        arm.style.opacity = "1"; arm.style.scale = "1";
+        setTimeout(() => { arm.style.opacity = "0"; arm.style.scale = ".2"; setTimeout(show, rand(1500, 9000)); }, rand(700, 2600));
+      };
+      setTimeout(show, rand(500, 7000));
+    });
+  });
+})();
