@@ -502,7 +502,7 @@ document.getElementById("term-copy").addEventListener("click", async (e) => {
 (async () => {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   let src;
-  try { src = await (await fetch("/meep.svg")).text(); } catch (e) { return; }
+  try { src = await (await fetch("/meep.svg?v=0.4.9.1")).text(); } catch (e) { return; }
   const rand = (a, b) => a + Math.random() * (b - a);
   document.querySelectorAll("img.meep").forEach((img, i) => {
     const box = document.createElement("div");

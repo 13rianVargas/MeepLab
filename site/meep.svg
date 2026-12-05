@@ -16,8 +16,9 @@
     </radialGradient>
   </defs>
   <!-- arms: they show up now and then, then hide again -->
-  <ellipse class="arm" cx="46" cy="188" rx="11" ry="15" transform="rotate(-20 46 188)" fill="url(#mb)" stroke="#b8571c" stroke-width="2.5"/>
-  <ellipse class="arm r" cx="154" cy="192" rx="10" ry="13" transform="rotate(20 154 192)" fill="url(#mb)" stroke="#b8571c" stroke-width="2.5"/>
+  <!-- (the tilt is on a group: on the arm itself, its center-based pop-out moved the whole arm away from the body) -->
+  <g transform="rotate(-20 60 188)"><ellipse class="arm" cx="60" cy="188" rx="11" ry="15" fill="url(#mb)" stroke="#b8571c" stroke-width="2.5"/></g>
+  <g transform="rotate(20 141 192)"><ellipse class="arm r" cx="141" cy="192" rx="10" ry="13" fill="url(#mb)" stroke="#b8571c" stroke-width="2.5"/></g>
   <!-- torso and two short legs -->
   <path d="M86 140 C82 166 58 196 58 224 C58 244 68 254 80 254 C90 254 94 246 95 236 Q100 226 105 236 C106 246 110 254 120 254 C132 254 142 244 142 224 C142 196 118 166 114 140 Z" fill="url(#mb)" stroke="#b8571c" stroke-width="2.5" stroke-linejoin="round"/>
   <!-- round head -->
