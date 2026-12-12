@@ -34,7 +34,7 @@ const I18N = {
     "q2": "Do I need an account?", "a2": "No. Open League and it connects. A Riot API key is optional, only to bring older games.",
     "q3": "How do updates work?", "a3": "It updates itself, every update signed and checked.",
     "q4": "macOS says it can't check the app", "a4": "Open it once, then System Settings → Privacy & Security → Open Anyway. Or install from Terminal with the command under the download button.",
-    "q5": "Where do I get it on Windows?", "a5": "From the Microsoft Store: it installs and updates there, and Windows trusts it (no SmartScreen warning).",
+    "q5": "Where do I get it on Windows?", "a5": "Download MeepLab.exe from this page: one file, no installer, and it updates itself. If SmartScreen appears: More info → Run anyway. Soon it will also be on the Microsoft Store, which installs it with no warning.",
     "final.title": "Ready when the stars align.", "final.free": "Free",
     "inst.title": "Your download has started", "inst.retry": "Didn't start?", "inst.again": "Download again",
     "inst.mac1": "Open MeepLab.dmg from your Downloads and drag MeepLab into Applications.",
@@ -58,7 +58,7 @@ const I18N = {
     "dl.win": "One portable file. If SmartScreen appears: More info → Run anyway.",
     "dl.store": "Get it from Microsoft Store", "dl.storeSub": "Windows 10 and 11 · installs and updates through the Store",
     "dl.storeNote": "Free. The Store installs it and keeps it up to date.",
-    "dl.storeSoon": "Windows: coming soon to Microsoft Store", "dl.storeSoonSub": "The Windows version is on its way to the Microsoft Store",
+    "dl.storeLater": "Coming soon to the Microsoft Store too.", "dl.storeSoon": "Windows: coming soon to Microsoft Store", "dl.storeSoonSub": "The Windows version is on its way to the Microsoft Store",
     "alt.champselect": "MeepLab during a champ select", "zoom.hint": "Drag to look around",
   },
   es: {
@@ -93,7 +93,7 @@ const I18N = {
     "q2": "¿Necesito una cuenta?", "a2": "No. Abre League y se conecta. La API key de Riot es opcional, solo para traer partidas antiguas.",
     "q3": "¿Cómo se actualiza?", "a3": "Se actualiza sola, cada actualización firmada y verificada.",
     "q4": "macOS dice que no puede verificar la app", "a4": "Ábrela una vez y luego Ajustes del Sistema → Privacidad y seguridad → Abrir igualmente. O instálala desde Terminal con el comando bajo el botón de descarga.",
-    "q5": "¿Dónde la consigo en Windows?", "a5": "En Microsoft Store: se instala y se actualiza ahí, y Windows confía en ella (sin aviso de SmartScreen).",
+    "q5": "¿Dónde la consigo en Windows?", "a5": "Descarga MeepLab.exe desde esta página: un solo archivo, sin instalador, y se actualiza sola. Si aparece SmartScreen: Más información → Ejecutar de todas formas. Pronto también estará en Microsoft Store, que la instala sin ese aviso.",
     "final.title": "Lista cuando se alineen las estrellas.", "final.free": "Gratis",
     "inst.title": "Tu descarga empezó", "inst.retry": "¿No empezó?", "inst.again": "Descargar de nuevo",
     "inst.mac1": "Abre MeepLab.dmg desde Descargas y arrastra MeepLab a Aplicaciones.",
@@ -117,7 +117,7 @@ const I18N = {
     "dl.win": "Un solo archivo portable. Si aparece SmartScreen: Más información → Ejecutar de todas formas.",
     "dl.store": "Consíguela en Microsoft Store", "dl.storeSub": "Windows 10 y 11 · se instala y se actualiza desde la Store",
     "dl.storeNote": "Gratis. La Store la instala y la mantiene al día.",
-    "dl.storeSoon": "Windows: muy pronto en Microsoft Store", "dl.storeSoonSub": "La versión de Windows va en camino a Microsoft Store",
+    "dl.storeLater": "Pronto también en Microsoft Store.", "dl.storeSoon": "Windows: muy pronto en Microsoft Store", "dl.storeSoonSub": "La versión de Windows va en camino a Microsoft Store",
     "alt.champselect": "MeepLab durante una selección de campeones", "zoom.hint": "Arrastra para recorrerla",
   },
 };
@@ -351,8 +351,9 @@ applyLang();
   requestAnimationFrame(draw);
 })();
 
-// Download button: on a Mac the latest stable release's .dmg; on Windows the Microsoft Store (the only Windows version
-// offered: Windows trusts what the Store signs). Betas are never offered here: testers get them in the app.
+// Download button: the latest stable release's .dmg on a Mac and .exe on Windows; once the Microsoft Store listing is
+// up (STORE_URL), Windows gets the Store instead (Windows trusts what the Store signs). Betas are never offered here:
+// testers get them in the app.
 (async () => {
   const REPO = "13rianVargas/MeepLab";
   const page = `https://github.com/${REPO}/releases`;
@@ -391,7 +392,7 @@ applyLang();
   const mb = (bytes) => (bytes / 1048576).toFixed(1) + " MB";
 
   const link = (kind) => {
-    if (kind === "windows") return STORE_URL ? { url: STORE_URL, store: true } : null;
+    if (kind === "windows" && STORE_URL) return { url: STORE_URL, store: true };
     const a = latest && pick(latest.assets || [], kind);
     return a ? { url: a.browser_download_url, version: latest.tag_name, size: a.size } : null;
   };
@@ -411,7 +412,7 @@ applyLang();
     $("dl-term").hidden = os !== "mac";
     $("dl-term").title = t("term.help");
     $("dl-icon").textContent = os === "mac" ? "✦" : "⊞";
-    if (os === "windows") {
+    if (os === "windows" && (!mine || mine.store)) {
       $("dl-label").textContent = $("dl-final-label").textContent = t(mine ? "dl.store" : "dl.storeSoon");
       $("dl-sub").textContent = t(mine ? "dl.storeSub" : "dl.storeSoonSub");
       main.href = finalBtn.href = mine ? mine.url : "#";
@@ -420,7 +421,7 @@ applyLang();
       $("dl-label").textContent = $("dl-final-label").textContent = t("dl.for", { os: names[os] });
       $("dl-sub").textContent = `${mine.version} · ${mb(mine.size)} · ${t(os === "mac" ? "dl.macReq" : "dl.winReq")}`;
       main.href = finalBtn.href = mine.url;
-      note.textContent = os === "mac" ? "" : t("dl.win");
+      note.textContent = os === "mac" ? "" : t("dl.win") + (STORE_URL ? "" : " " + t("dl.storeLater"));
     } else {
       $("dl-label").textContent = $("dl-final-label").textContent = t("dl.soon", { os: names[os] });
       $("dl-sub").textContent = t("dl.follow");
@@ -428,7 +429,7 @@ applyLang();
       note.textContent = "";
     }
     if (theirsKind === "windows") {
-      other.textContent = t(theirs ? "dl.store" : "dl.storeSoon");
+      other.textContent = !theirs ? t("dl.storeSoon") : theirs.store ? t("dl.store") : t("dl.for", { os: names.windows });
       if (theirs) other.href = theirs.url; else other.removeAttribute("href");
     } else {
       other.textContent = theirs ? t("dl.for", { os: names[theirsKind] }) : t("dl.all");
